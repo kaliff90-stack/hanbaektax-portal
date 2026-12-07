@@ -1032,47 +1032,128 @@ function downloadCsv(){
   const lines=[SR.rows.header.map(esc2).join(',')].concat(SR.rows.rows.map(r=>r.map(esc2).join(',')));
   saveBlob(new Blob(['﻿'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'}), SR.csvName+'.csv');
 }
-/* XLSX: SheetJS(cdnjs)를 누를 때만 불러온다. 숫자는 숫자 셀로 넣어 바로 계산·정렬이 되게 하고, 둘째 시트에 출처를 남긴다 */
+/* XLSX: ExcelJS(cdnjs, SRI 고정)를 누를 때만 불러온다. 제목·머리행(네이비)·테두리·줄무늬·평균/최고/최저(수식)·
+   틀 고정·필터·A4 인쇄(머리행 반복, 머리글·바닥글 한백택스)까지 넣어 바로 보기 좋게 내려받는다. 숫자는 숫자 셀로 넣어 계산·정렬이 된다 */
+const EXCELJS_SRC='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
+const EXCELJS_SRI='sha512-dlPw+ytv/6JyepmelABrgeYgHI0O+frEwgfnPdXDTOIZz+eDgfW07QXG02/O8COfivBdGNINy+Vex+lYmJ5rxw==';
 let xlsxReady=null;
 function loadXlsx(){
-  if(window.XLSX) return Promise.resolve();
+  if(window.ExcelJS) return Promise.resolve();
   if(xlsxReady) return xlsxReady;
   xlsxReady = new Promise((res, rej)=>{
     const s=document.createElement('script');
-    s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-    s.onload=()=>res(); s.onerror=()=>{ xlsxReady=null; rej(new Error('xlsx 라이브러리 로드 실패')); };
+    s.src=EXCELJS_SRC; s.integrity=EXCELJS_SRI; s.crossOrigin='anonymous'; s.referrerPolicy='no-referrer';
+    s.onload=()=>res(); s.onerror=()=>{ xlsxReady=null; s.remove(); rej(new Error('엑셀 라이브러리 로드 실패')); };
     document.head.appendChild(s);
   });
   return xlsxReady;
+}
+const XL = { navy:'FF1B3A5C', gold:'FFC8963E', line:'FFC9D3DE', zebra:'FFF3F6FA', sum:'FFFBF5EA', gray:'FF5B6B7C', font:'NanumGothic' };
+function xlFont(o){ return Object.assign({name:XL.font, size:11, color:{argb:'FF1F2937'}}, o||{}); }
+function xlBorder(c){ const t={style:'thin', color:{argb:c||XL.line}}; return {top:t, left:t, bottom:t, right:t}; }
+function xlColLetter(n){ let s=''; while(n>0){ const r=(n-1)%26; s=String.fromCharCode(65+r)+s; n=Math.floor((n-1)/26); } return s; }
+function xlPrint(ws, title, landscape){
+  ws.pageSetup={paperSize:9, orientation:landscape?'landscape':'portrait', fitToPage:true, fitToWidth:1, fitToHeight:0,
+    horizontalCentered:true, margins:{left:0.5, right:0.5, top:0.75, bottom:0.75, header:0.3, footer:0.3}};
+  ws.headerFooter={
+    oddHeader:`&L&"NanumGothic,Bold"&11세무법인 한백택스&R&"NanumGothic"&11${title}`,
+    oddFooter:'&L&"NanumGothic"&11서울특별시 중구 동호로 315, 신안빌딩 2층 · 전화 02-2277-3101 · 팩스 02-2277-3161&R&"NanumGothic"&11&P / &N'};
 }
 async function downloadXlsx(){
   if(!SR.rows) return;
   const btn=$('btnXlsx'); const old=btn.textContent; btn.disabled=true; btn.textContent='엑셀 만드는 중…';
   try{
     await loadXlsx();
-    const m=SR.rows.meta;
-    const aoa=[SR.rows.header].concat(SR.rows.rows.map(r=>r.map(v=> v===null||v===undefined ? '' : v)));
-    const ws=XLSX.utils.aoa_to_sheet(aoa);
-    /* 숫자 셀 서식: 소수 둘째(과세환율은 넷째) 자리, 천 단위 구분 */
-    const range=XLSX.utils.decode_range(ws['!ref']);
-    /* 100원 미만 통화(베트남 동 등)와 주간 과세환율은 넷째 자리까지 남긴다 */
-    const small = rows.some(r=>r.slice(1).some(v=>typeof v==='number' && v!==0 && Math.abs(v)<100));
-    const fmt = (m.mode==='주간과세환율' || small) ? '#,##0.0000' : '#,##0.00';
-    for(let R=1; R<=range.e.r; R++) for(let C=0; C<=range.e.c; C++){
-      const cell=ws[XLSX.utils.encode_cell({r:R,c:C})]; if(cell && cell.t==='n' && !Number.isInteger(cell.v)) cell.z=fmt;
+    const m=SR.rows.meta, H=SR.rows.header, R=SR.rows.rows, nC=H.length;
+    const wb=new ExcelJS.Workbook();
+    wb.creator='차재영세무사'; wb.lastModifiedBy='차재영세무사'; wb.company='세무법인 한백택스';
+    wb.title=`세무환율 ${m.unit} ${m.mode}`; wb.created=new Date(); wb.modified=new Date();
+    const ws=wb.addWorksheet(m.mode, {views:[{state:'frozen', ySplit:4, showGridLines:false}], properties:{defaultRowHeight:20}});
+    const last=xlColLetter(nC);
+    /* 1~2행 제목·조회 조건 */
+    ws.mergeCells(`A1:${last}1`); ws.mergeCells(`A2:${last}2`);
+    const t=ws.getCell('A1'); t.value=`세무환율 조회 — ${m.unit} ${m.name} (${m.mode})`;
+    t.font=xlFont({size:14, bold:true, color:{argb:'FFFFFFFF'}}); t.fill={type:'pattern', pattern:'solid', fgColor:{argb:XL.navy}};
+    t.alignment={vertical:'middle', horizontal:'left', indent:1}; ws.getRow(1).height=30;
+    const sub=ws.getCell('A2');
+    sub.value=`기간 ${m.from} ~ ${m.to} · ${R.length}건 · 단위 ${m.mode==='주간과세환율'?'원/1통화단위':'원/표시단위'} · 출처는 「출처」 시트`;
+    sub.font=xlFont({color:{argb:XL.gray}}); sub.alignment={vertical:'middle', horizontal:'left', indent:1, wrapText:true};
+    sub.border={bottom:{style:'medium', color:{argb:XL.gold}}};
+    /* 4행 머리행 */
+    const hr=ws.getRow(4); hr.values=H; hr.height=24;
+    hr.eachCell(c=>{ c.font=xlFont({bold:true, color:{argb:'FFFFFFFF'}}); c.fill={type:'pattern', pattern:'solid', fgColor:{argb:XL.navy}};
+      c.alignment={horizontal:'center', vertical:'middle', wrapText:true}; c.border=xlBorder(XL.navy); });
+    /* 열별 숫자 서식: 정수 열(고시일수)은 #,##0, 100 미만 값이 있거나 주간 과세환율이면 넷째 자리, 그 외 둘째 자리 */
+    const colFmt=H.map((h,i)=>{
+      const nums=R.map(r=>r[i]).filter(v=>typeof v==='number');
+      if(!nums.length) return null;
+      if(nums.every(Number.isInteger) && /일수|건수/.test(h)) return '#,##0';
+      return (m.mode==='주간과세환율' || nums.some(v=>v!==0 && Math.abs(v)<100)) ? '#,##0.0000' : '#,##0.00';
+    });
+    const first=5;
+    R.forEach((r,k)=>{
+      const row=ws.getRow(first+k); row.values=r.map(v=> v===null||v===undefined||v==='' ? null : v); row.height=20;
+      for(let i=1;i<=nC;i++){
+        const c=row.getCell(i), f=colFmt[i-1];
+        c.font=xlFont(); c.border=xlBorder();
+        if(k%2===1) c.fill={type:'pattern', pattern:'solid', fgColor:{argb:XL.zebra}};
+        if(typeof c.value==='number'){ c.numFmt=f||'#,##0.00'; c.alignment={horizontal:'right', vertical:'middle'}; }
+        else c.alignment={horizontal:'center', vertical:'middle'};
+      }
+    });
+    const lastData=first+R.length-1;
+    /* 평균·최고·최저 — 엑셀 수식으로 넣어 값을 고쳐도 따라 바뀐다 */
+    const sumCols=H.map((h,i)=>colFmt[i] && colFmt[i]!=='#,##0' ? i+1 : 0).filter(Boolean);
+    if(R.length>1 && sumCols.length){
+      [['기간 평균','AVERAGE'],['최고','MAX'],['최저','MIN']].forEach(([lab,fn],j)=>{
+        const row=ws.getRow(lastData+1+j); row.height=20;
+        for(let i=1;i<=nC;i++){
+          const c=row.getCell(i);
+          c.font=xlFont({bold:true}); c.fill={type:'pattern', pattern:'solid', fgColor:{argb:XL.sum}};
+          c.border=Object.assign(xlBorder(), j===0?{top:{style:'medium', color:{argb:XL.gold}}}:{});
+          if(i===1){ c.value=lab; c.alignment={horizontal:'center', vertical:'middle'}; }
+          else if(sumCols.includes(i)){ const L=xlColLetter(i);
+            c.value={formula:`${fn}(${L}${first}:${L}${lastData})`}; c.numFmt=colFmt[i-1]; c.alignment={horizontal:'right', vertical:'middle'}; }
+        }
+      });
     }
-    ws['!cols']=SR.rows.header.map((h,i)=>({wch: Math.max(12, String(h).length*2, ...aoa.slice(1,50).map(r=>String(r[i]??'').length+2))}));
-    ws['!freeze']={xSplit:0, ySplit:1};
-    const wb=XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, m.mode);
-    const meta=[['항목','내용'],['통화',`${m.unit} ${m.name}`],['보기',m.mode],['기간',`${m.from} ~ ${m.to}`],['건수',SR.rows.rows.length],
+    /* 열 너비: 머리행·값 길이(한글은 2칸)에 맞춘다 */
+    const wlen=s=>[...String(s??'')].reduce((p,ch)=>p+(ch.charCodeAt(0)>255?2:1),0);
+    ws.columns.forEach((col,i)=>{
+      const fmtLen = colFmt[i]==='#,##0.0000' ? 5 : 3;
+      col.width=Math.min(30, Math.max(14, wlen(H[i])+4, ...R.slice(0,400).map(r=>wlen(typeof r[i]==='number'?Math.round(r[i]).toLocaleString('en-US'):r[i])+(typeof r[i]==='number'?fmtLen:0)+3)));
+    });
+    /* 열이 적어 표가 좁으면 제목(14pt 굵게)이 잘리지 않도록 열을 고르게 넓힌다 */
+    const needW=Math.max(64, wlen(t.value)*1.45);
+    let totalW=ws.columns.reduce((p,c)=>p+c.width,0);
+    if(totalW<needW){ const add=(needW-totalW)/nC; ws.columns.forEach(c=>{ c.width=Math.round((c.width+add)*10)/10; }); totalW=needW; }
+    /* 2행은 병합 폭(열 너비 합)에 맞춰 줄 수만큼 높인다 */
+    ws.getRow(2).height=Math.max(22, Math.ceil(wlen(sub.value)*1.1/totalW)*17+6);
+    ws.autoFilter={from:{row:4, column:1}, to:{row:lastData, column:nC}};
+    xlPrint(ws, `세무환율 ${m.unit} ${m.mode}`, nC>5);
+    ws.pageSetup.printTitlesRow='4:4';
+    ws.pageSetup.printArea=`A1:${last}${ws.rowCount}`;
+    /* 둘째 시트: 출처·유의사항 */
+    const ws2=wb.addWorksheet('출처', {views:[{showGridLines:false}]});
+    ws2.columns=[{width:14},{width:90}];
+    ws2.mergeCells('A1:B1');
+    const t2=ws2.getCell('A1'); t2.value='조회 조건과 출처'; t2.font=xlFont({size:14, bold:true, color:{argb:'FFFFFFFF'}});
+    t2.fill={type:'pattern', pattern:'solid', fgColor:{argb:XL.navy}}; t2.alignment={vertical:'middle', indent:1}; ws2.getRow(1).height=30;
+    const meta=[['통화',`${m.unit} ${m.name}`],['보기',m.mode],['기간',`${m.from} ~ ${m.to}`],['건수',`${R.length}건`],
       ['출처',m.source],['단위',m.mode==='주간과세환율'?'원/1통화단위 (엔도 1엔 기준)':'원/표시단위 (엔·루피아는 100단위)'],
-      ['생성',new Date().toLocaleString('ko-KR')],['작성',`세무법인 한백택스 세무환율 조회 (${location.href.split('?')[0]})`],
-      ['유의','평균은 고시일 기준 단순 산술평균. 신고 시 고시 원문을 확인하십시오.']];
-    const ws2=XLSX.utils.aoa_to_sheet(meta); ws2['!cols']=[{wch:8},{wch:90}];
-    XLSX.utils.book_append_sheet(wb, ws2, '출처');
-    wb.Props={Title:`세무환율 ${m.unit} ${m.mode}`, Author:'차재영세무사', Company:'세무법인 한백택스'};
-    XLSX.writeFile(wb, SR.csvName+'.xlsx');
+      ['생성',new Date().toLocaleString('ko-KR')],['작성',`세무법인 한백택스 세무환율 조회 (${(()=>{ const u=location.href.split(/[?#]/)[0]; try{ return decodeURI(u); }catch(e){ return u; } })()})`],
+      ['유의','평균은 고시일 기준 단순 산술평균입니다. 신고 시 고시 원문을 확인하십시오.']];
+    meta.forEach(([k,v],j)=>{
+      const row=ws2.getRow(3+j); row.values=[k,v];
+      const a=row.getCell(1), b=row.getCell(2);
+      a.font=xlFont({bold:true, color:{argb:XL.navy}}); a.fill={type:'pattern', pattern:'solid', fgColor:{argb:XL.zebra}};
+      a.alignment={horizontal:'center', vertical:'middle'}; a.border=xlBorder();
+      b.font=xlFont(); b.alignment={vertical:'middle', wrapText:true, indent:1}; b.border=xlBorder();
+      row.height = Math.max(20, Math.ceil(wlen(v)*1.15/88)*17+6);
+    });
+    xlPrint(ws2, '조회 조건과 출처', false);
+    const buf=await wb.xlsx.writeBuffer();
+    saveBlob(new Blob([buf], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), SR.csvName+'.xlsx');
   }catch(e){
     alert('엑셀 파일을 만들지 못했습니다. 네트워크를 확인하거나 CSV 를 이용하십시오.\n'+e.message);
   }finally{ btn.disabled=false; btn.textContent=old; }
