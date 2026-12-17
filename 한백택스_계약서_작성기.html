@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>한백택스 계약서 작성기 — 세무대리 약정서 · 근로계약서 · 금전소비대차계약서 · 프리랜서 계약서 · 세무조사 착수 서류</title>
-<meta name="description" content="계약서 작성기 — 세무대리 약정서, 근로계약서(기간제·단시간·연소·일용·연봉제·감시단속적), 금전소비대차, 프리랜서, 임원퇴직금 지급규정, 세무조사 착수 서류(위임장·청렴서약서·납세자권리헌장 낭독 확인서·연기신청서)">
+<title>한백택스 계약서 작성기 — 세무대리 약정서 · 근로계약서 · 금전소비대차 · 프리랜서 · 임원 보수 규정 · 주식 양도 · 증여 · 비밀유지 · 세무조사 착수 서류</title>
+<meta name="description" content="계약서 작성기 — 세무대리 약정서, 근로계약서(기간제·단시간·연소·일용·연봉제·감시단속적), 금전소비대차, 프리랜서, 임원퇴직금 지급규정, 임원 보수·상여 지급규정, 비상장주식 양도·양수 계약서, 증여계약서(현금·부동산·부담부), 비밀유지계약서(NDA), 세무조사 착수 서류(위임장·청렴서약서·납세자권리헌장 낭독 확인서·연기신청서)">
 <!--
   세무법인 한백택스 계약서 작성기 v1 (2026-09-16)
   - 근로계약서(기간의 정함 없음·기간제·단시간) : 근로기준법 제17조·시행령 제8조, 기간제법 제17조의 서면 명시 사항을 모두 담는다.
@@ -44,6 +44,15 @@
     제13호(위임장, 제28조 ②③), 국세기본법 시행규칙 별지 제55호서식(세무조사연기신청서, 2019.3.20. 개정).
     근거 조문(MCP 원문 확인 2026-09-28): 국세기본법 제81조의2 ②③·제81조의5·제81조의7 ①②③(2026.8.11. 개정 반영)·
     제81조의8 ②③·제81조의10 ②③④·제81조의18 ②, 시행령 제63조의7 ①②, 조사사무처리규정 제22조·제30조 ②·제40조.
+  - 추가 서식 4종 (2026-12-17) — 근거 조문은 K-Law MCP 원문 확인(2026-12-17).
+    · 임원 보수·상여 지급규정 + 주주총회 의사록(안): 상법 제388조·제415조·제368조 ①, 법인세법 시행령 제43조 ①②③④⑦
+      (지급기준 초과 상여·지배주주등 임원 초과 보수 손금불산입, 이익처분 상여, 비상근 임원).
+    · 비상장주식 양도·양수 계약서: 상법 제335조 ①②③·제337조 ①, 소득세법 제94조 ① 3호·제103조 ①·제104조 ① 11호·제105조 ① 2호,
+      지방세법 제103조의3 ① 11호, 증권거래세법 제3조 3호·제8조 ①(0.35%)·제10조 ① 2호, 소득세법 시행령 제167조 ③·법인세법 시행령 제88조 ③,
+      상증법 제35조 ①·시행령 제26조 ②~⑤, 지방세법 제7조 ⑤(과점주주 간주취득), 지방세기본법 제46조, 법인세법 제119조.
+    · 증여계약서(현금·부동산·부담부): 민법 제555조·제561조, 상증법 제4조의2 ①·제47조 ①②③·제53조·제53조의2·제55조 ②·제56조·제68조 ①·제69조 ②,
+      소득세법 제88조 1호·제105조 ① 3호, 지방세법 제7조 ⑪⑫·제20조 ①, 부동산등기 특별조치법 제3조 ①.
+    · 비밀유지계약서(NDA, 쌍방·일방): 부정경쟁방지 및 영업비밀보호에 관한 법률 제2조 2호·3호 라목, 민법 제398조 ②④.
   - 데이터는 이 브라우저(localStorage)에만 저장된다. 서버로 보내지 않는다. JSON 저장·불러오기 지원.
   - 인쇄: A4, 나눔고딕 11pt 이상.
 -->
@@ -55,7 +64,7 @@ html,body{margin:0;background:var(--bg);color:#1f2937;font-family:"Nanum Gothic"
 .top{background:#fff;border-bottom:2px solid var(--gold);padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .top h1{margin:0;font-size:19px;color:var(--navy)}
 .top .sub{color:var(--gray);font-size:12px}
-.doctabs{display:flex;gap:6px;margin-left:auto}
+.doctabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
 .doctabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;color:var(--navy);font-family:inherit;font-size:13px}
 .doctabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .wrap{display:grid;grid-template-columns:minmax(360px,520px) 1fr;gap:18px;padding:16px 20px;max-width:1500px;margin:0 auto}
@@ -218,7 +227,7 @@ html,body{margin:0;background:var(--bg);color:#1f2937;font-family:"Nanum Gothic"
 <div class="top">
   <div>
     <h1>계약서 작성기</h1>
-    <div class="sub">근로계약서 · 금전소비대차계약서 · 프리랜서(3.3%) 업무위탁계약서 · 임원퇴직금 지급규정(정관) · 사직서·퇴직 서류(자진퇴사·권고사직·의원면직·정년·계약만료·해고) · 세무조사 착수 서류(위임장·청렴서약서·권리헌장 낭독 확인서·연기신청서) — 입력하면 오른쪽에 바로 만들어지고, 법정 기재사항과 한도를 점검합니다. 내용은 이 브라우저에만 저장됩니다.</div>
+    <div class="sub">근로계약서 · 금전소비대차계약서 · 프리랜서(3.3%) 업무위탁계약서 · 임원퇴직금 지급규정(정관) · 임원 보수·상여 지급규정 · 비상장주식 양도·양수 계약서 · 증여계약서(현금·부동산·부담부) · 비밀유지계약서(NDA) · 사직서·퇴직 서류(자진퇴사·권고사직·의원면직·정년·계약만료·해고) · 세무조사 착수 서류(위임장·청렴서약서·권리헌장 낭독 확인서·연기신청서) — 입력하면 오른쪽에 바로 만들어지고, 법정 기재사항과 한도를 점검합니다. 내용은 이 브라우저에만 저장됩니다.</div>
   </div>
   <div class="doctabs" id="docTabs">
     <button type="button" data-doc="tax" class="on">세무대리 약정서</button>
@@ -228,6 +237,10 @@ html,body{margin:0;background:var(--bg);color:#1f2937;font-family:"Nanum Gothic"
     <button type="button" data-doc="exec">임원퇴직금 규정(정관)</button>
     <button type="button" data-doc="resign">사직서 · 퇴직 서류</button>
     <button type="button" data-doc="audit">세무조사 착수 서류</button>
+    <button type="button" data-doc="pay">임원 보수·상여 규정</button>
+    <button type="button" data-doc="share">비상장주식 양도</button>
+    <button type="button" data-doc="gift">증여계약서</button>
+    <button type="button" data-doc="nda">비밀유지(NDA)</button>
   </div>
 </div>
 
@@ -562,6 +575,215 @@ html,body{margin:0;background:var(--bg);color:#1f2937;font-family:"Nanum Gothic"
     </div>
     <div class="calc" id="execCalc"></div>
     <ul class="checks" id="execChecks"></ul>
+  </div>
+
+  <!-- ══════════════ 임원 보수·상여 지급규정 입력 ══════════════ -->
+  <div id="form-pay" style="display:none">
+    <h2>① 회사</h2>
+    <div class="row">
+      <label class="fld">상호<input data-k="coName" placeholder="예: 주식회사 예시상사"></label>
+      <label class="fld">대표이사<input data-k="coRep"></label>
+      <label class="fld">사업자등록번호<input data-k="coBiz" placeholder="000-00-00000" inputmode="numeric"></label>
+      <label class="fld">정관 조문 번호 <span class="hint">(이사 보수 조항)</span><input data-k="artNo" inputmode="numeric" placeholder="예: 36"></label>
+      <label class="fld" style="grid-column:1/-1">본점 주소<input data-k="coAddr"></label>
+    </div>
+    <h2>② 보수 한도 <span class="hint">(주주총회 결의 — 상법 제388조·제415조)</span></h2>
+    <div class="row">
+      <label class="fld num">이사 보수 총액 한도 (연, 원)<input data-k="limitDir" inputmode="numeric" placeholder="500,000,000"></label>
+      <label class="fld num">감사 보수 총액 한도 (연, 원)<input data-k="limitAud" inputmode="numeric" placeholder="50,000,000"></label>
+      <label class="fld">개별 보수 결정<select data-k="decide"><option value="board">주주총회 한도 안에서 이사회 결의</option><option value="gm">주주총회에서 직접 결정</option></select></label>
+      <label class="fld">기본연봉 지급<select data-k="payDay"><option value="25">연봉의 1/12을 매월 25일</option><option value="10">연봉의 1/12을 매월 10일</option><option value="last">연봉의 1/12을 매월 말일</option></select></label>
+    </div>
+    <h2>③ 직위별 기본연봉 <span class="hint">(비우면 그 줄은 빠짐)</span></h2>
+    <div class="row c3">
+      <label class="fld">직위 1<input data-k="pos1"></label><label class="fld num">기본연봉 (원)<input data-k="sal1" inputmode="numeric"></label><label class="fld">비고<input data-k="note1" placeholder="예: 상근"></label>
+      <label class="fld">직위 2<input data-k="pos2"></label><label class="fld num">기본연봉 (원)<input data-k="sal2" inputmode="numeric"></label><label class="fld">비고<input data-k="note2"></label>
+      <label class="fld">직위 3<input data-k="pos3"></label><label class="fld num">기본연봉 (원)<input data-k="sal3" inputmode="numeric"></label><label class="fld">비고<input data-k="note3"></label>
+      <label class="fld">직위 4<input data-k="pos4"></label><label class="fld num">기본연봉 (원)<input data-k="sal4" inputmode="numeric"></label><label class="fld">비고<input data-k="note4"></label>
+    </div>
+    <h2>④ 상여금 기준 <span class="hint">(법인세법 시행령 제43조 ② — 이 기준을 넘는 상여는 손금불산입)</span></h2>
+    <div class="row">
+      <label class="fld num">정기상여 한도 (기본연봉의 %)<input type="number" data-k="bonusPct" min="0" max="1000" step="1" placeholder="100"></label>
+      <label class="fld">정기상여 지급 시기<select data-k="bonusWhen"><option value="2">설·추석 2회</option><option value="4">분기마다 4회</option><option value="1">연 1회(12월)</option></select></label>
+      <label class="chk"><input type="checkbox" data-k="perf" checked>성과상여 조항 (이사회가 사전에 정한 지표 달성 시)</label>
+      <label class="fld num">성과상여 한도 (기본연봉의 %)<input type="number" data-k="perfPct" min="0" max="1000" step="1" placeholder="50"></label>
+      <label class="chk"><input type="checkbox" data-k="nonStd" checked>비상근 임원 보수 조항</label>
+      <label class="chk"><input type="checkbox" data-k="dual" checked>사용인 겸직 임원 조항</label>
+      <label class="chk"><input type="checkbox" data-k="minutes" checked>주주총회 의사록(안) 붙이기</label>
+      <label class="chk"><input type="checkbox" data-k="showTool">문서 하단에 작성 도구 표시</label>
+    </div>
+    <div class="row">
+      <label class="fld">시행일<input type="date" data-k="effDate"></label>
+    </div>
+    <h2>⑤ 주주총회 <span class="hint">(보통결의 점검)</span></h2>
+    <div class="row c3">
+      <label class="fld">개최일<input type="date" data-k="meetDate"></label>
+      <label class="fld">개최 장소<input data-k="meetPlace" placeholder="본점 회의실"></label>
+      <label class="fld">의장<input data-k="chair" placeholder="대표이사 ○○○"></label>
+      <label class="fld num">발행주식 총수<input data-k="shTotal" inputmode="numeric"></label>
+      <label class="fld num">출석 주식수<input data-k="shAttend" inputmode="numeric"></label>
+      <label class="fld num">찬성 주식수<input data-k="shYes" inputmode="numeric"></label>
+    </div>
+    <h2>⑥ 손금 점검 <span class="hint">(문서에는 안 들어감)</span></h2>
+    <div class="row c3">
+      <label class="fld">점검할 직위<select data-k="exPos"><option value="1">직위 1</option><option value="2">직위 2</option><option value="3">직위 3</option><option value="4">직위 4</option></select></label>
+      <label class="fld num">올해 지급할 상여 합계 (원)<input data-k="exBonus" inputmode="numeric"></label>
+      <label class="chk"><input type="checkbox" data-k="exDom">지배주주등(1% 이상·특수관계자 합계 최대주주) 임원</label>
+      <label class="fld num" style="grid-column:1/-1">같은 직위 다른 임원(지배주주 아님)의 연 보수 (원) <span class="hint">지배주주 임원 초과 보수 점검용 · 없으면 비움</span><input data-k="exOther" inputmode="numeric"></label>
+    </div>
+    <div class="calc" id="payCalc"></div>
+    <ul class="checks" id="payChecks"></ul>
+  </div>
+
+  <!-- ══════════════ 비상장주식 양도·양수 계약서 입력 ══════════════ -->
+  <div id="form-share" style="display:none">
+    <h2>① 발행회사</h2>
+    <div class="row">
+      <label class="fld">상호<input data-k="coName" placeholder="예: 주식회사 예시상사"></label>
+      <label class="fld">사업자등록번호<input data-k="coBiz" placeholder="000-00-00000" inputmode="numeric"></label>
+      <label class="fld num">발행주식 총수<input data-k="totalSh" inputmode="numeric"></label>
+      <label class="fld">주식 종류<input data-k="shKind" placeholder="기명식 보통주식"></label>
+      <label class="fld num">1주의 금액 (원)<input data-k="par" inputmode="numeric" placeholder="5,000"></label>
+      <label class="fld">주권 발행<select data-k="cert"><option value="n">주권 미발행</option><option value="y">주권 발행</option></select></label>
+      <label class="fld" style="grid-column:1/-1">본점 주소<input data-k="coAddr"></label>
+      <label class="chk"><input type="checkbox" data-k="board" checked>정관에 양도 시 이사회 승인 규정이 있다</label>
+      <label class="chk"><input type="checkbox" data-k="sme" checked>중소기업이다</label>
+    </div>
+    <h2>② 양도인(갑)</h2>
+    <div class="row">
+      <label class="fld">성명 / 법인명<input data-k="sName"></label>
+      <label class="fld">구분<select data-k="sType"><option value="ind">개인</option><option value="corp">법인</option></select></label>
+      <label class="fld">생년월일 / 사업자등록번호<input data-k="sId"></label>
+      <label class="fld">연락처<input data-k="sTel"></label>
+      <label class="fld" style="grid-column:1/-1">주소<input data-k="sAddr"></label>
+      <label class="fld">대주주 여부 <span class="hint">(소득세법 제104조 ① 11호 가목)</span><select data-k="big"><option value="n">대주주 아님</option><option value="y">대주주</option></select></label>
+      <label class="fld">보유기간<select data-k="long"><option value="y">1년 이상</option><option value="n">1년 미만</option></select></label>
+    </div>
+    <h2>③ 양수인(을)</h2>
+    <div class="row">
+      <label class="fld">성명 / 법인명<input data-k="bName"></label>
+      <label class="fld">구분<select data-k="bType"><option value="ind">개인</option><option value="corp">법인</option></select></label>
+      <label class="fld">생년월일 / 사업자등록번호<input data-k="bId"></label>
+      <label class="fld">연락처<input data-k="bTel"></label>
+      <label class="fld" style="grid-column:1/-1">주소<input data-k="bAddr"></label>
+      <label class="fld">갑과의 관계<select data-k="rel"><option value="none">특수관계 없음</option><option value="rel">특수관계인(친족·지배 법인 등)</option></select></label>
+      <label class="fld num">을과 특수관계인이 이미 가진 주식수<input data-k="bPrior" inputmode="numeric" placeholder="0"></label>
+    </div>
+    <h2>④ 양도 조건</h2>
+    <div class="row c3">
+      <label class="fld num">양도 주식수<input data-k="qty" inputmode="numeric"></label>
+      <label class="fld num">1주당 양도가액 (원)<input data-k="price" inputmode="numeric"></label>
+      <label class="fld num">계약금 (원)<input data-k="deposit" inputmode="numeric"></label>
+      <label class="fld">잔금일 (대금청산일)<input type="date" data-k="payDate"></label>
+      <label class="fld">작성일<input type="date" data-k="signDate"></label>
+      <label class="fld">관할법원<input data-k="court" placeholder="예: 서울중앙지방법원"></label>
+      <label class="fld" style="grid-column:1/-1">대금 입금 계좌<input data-k="acct" placeholder="은행 · 계좌번호 · 예금주"></label>
+      <label class="chk"><input type="checkbox" data-k="warrant" checked>진술·보장 조항</label>
+      <label class="chk"><input type="checkbox" data-k="confid" checked>비밀유지 조항</label>
+      <label class="chk"><input type="checkbox" data-k="showTool">문서 하단에 작성 도구 표시</label>
+      <label class="fld" style="grid-column:1/-1">특약 사항<textarea data-k="extra"></textarea></label>
+    </div>
+    <h2>⑤ 세금 점검 <span class="hint">(문서에는 안 들어감)</span></h2>
+    <div class="row">
+      <label class="fld num">1주당 시가 (원) <span class="hint">상증법 평가액</span><input data-k="fair" inputmode="numeric"></label>
+      <label class="fld num">1주당 취득가액 (원)<input data-k="acq" inputmode="numeric"></label>
+    </div>
+    <div class="calc" id="shareCalc"></div>
+    <ul class="checks" id="shareChecks"></ul>
+  </div>
+
+  <!-- ══════════════ 증여계약서 입력 ══════════════ -->
+  <div id="form-gift" style="display:none">
+    <h2>① 증여 종류</h2>
+    <div class="row c1">
+      <label class="fld">종류<select data-k="kind"><option value="cash">현금 증여</option><option value="re">부동산 증여</option><option value="burden">부담부 증여 (부동산 + 채무 인수)</option></select></label>
+    </div>
+    <h2>② 증여자(갑)</h2>
+    <div class="row">
+      <label class="fld">성명<input data-k="gName"></label>
+      <label class="fld">생년월일<input data-k="gId" placeholder="1960-01-01"></label>
+      <label class="fld">연락처<input data-k="gTel"></label>
+      <label class="fld" style="grid-column:1/-1">주소<input data-k="gAddr"></label>
+    </div>
+    <h2>③ 수증자(을)</h2>
+    <div class="row">
+      <label class="fld">성명<input data-k="rName"></label>
+      <label class="fld">생년월일<input data-k="rId"></label>
+      <label class="fld">연락처<input data-k="rTel"></label>
+      <label class="fld">갑과의 관계 <span class="hint">(증여재산공제)</span><select data-k="rel"><option value="up">갑의 자녀·손자녀 (직계존속에게서 받음)</option><option value="spouse">갑의 배우자</option><option value="down">갑의 부모·조부모 (직계비속에게서 받음)</option><option value="kin">그 밖의 친족 (4촌 이내 혈족·3촌 이내 인척)</option><option value="none">친족 아님</option></select></label>
+      <label class="fld" style="grid-column:1/-1">주소<input data-k="rAddr"></label>
+      <label class="chk"><input type="checkbox" data-k="minor">을이 미성년자</label>
+      <label class="chk"><input type="checkbox" data-k="marry">혼인·출산 증여재산공제 대상 (혼인신고 전후 2년·출생 후 2년)</label>
+      <label class="fld">법정대리인 성명 <span class="hint">(미성년자)</span><input data-k="lrName"></label>
+    </div>
+    <h2>④ 증여 재산</h2>
+    <div class="row">
+      <label class="fld num">증여 금액 / 재산가액 (원) <span class="hint">부동산은 시가(없으면 기준시가)</span><input data-k="val" inputmode="numeric"></label>
+      <label class="fld">증여일 (이체·등기 접수일)<input type="date" data-k="giveDate"></label>
+      <label class="fld" style="grid-column:1/-1">입금 계좌 <span class="hint">(현금)</span><input data-k="acct" placeholder="을 명의 · 은행 · 계좌번호"></label>
+      <label class="fld" style="grid-column:1/-1">부동산 소재지 <span class="hint">(부동산)</span><input data-k="reAddr" placeholder="서울특별시 ○○구 ○○동 000-00"></label>
+      <label class="fld">부동산 종류<input data-k="reType" placeholder="예: 아파트(집합건물)"></label>
+      <label class="fld">면적<input data-k="reArea" placeholder="예: 전용 84.95㎡ / 대지권 40.12㎡"></label>
+    </div>
+    <h2>⑤ 인수 채무 <span class="hint">(부담부 증여)</span></h2>
+    <div class="row">
+      <label class="fld num">을이 인수하는 채무 (원)<input data-k="debt" inputmode="numeric"></label>
+      <label class="fld">채무 내용<input data-k="debtDesc" placeholder="예: ○○은행 주택담보대출 / 임대보증금"></label>
+    </div>
+    <h2>⑥ 10년 내 같은 사람에게 받은 증여</h2>
+    <div class="row">
+      <label class="fld num">이전 증여재산가액 합계 (원) <span class="hint">직계존속은 그 배우자 포함</span><input data-k="prior" inputmode="numeric"></label>
+      <label class="fld num">그때 낸 증여세 (원)<input data-k="priorTax" inputmode="numeric"></label>
+    </div>
+    <div class="row">
+      <label class="fld">작성일<input type="date" data-k="signDate"></label>
+      <label class="fld">관할법원<input data-k="court" placeholder="예: 서울중앙지방법원"></label>
+      <label class="chk"><input type="checkbox" data-k="showTool">문서 하단에 작성 도구 표시</label>
+      <label class="fld" style="grid-column:1/-1">특약 사항<textarea data-k="extra"></textarea></label>
+    </div>
+    <div class="calc" id="giftCalc"></div>
+    <ul class="checks" id="giftChecks"></ul>
+  </div>
+
+  <!-- ══════════════ 비밀유지계약서(NDA) 입력 ══════════════ -->
+  <div id="form-nda" style="display:none">
+    <h2>① 방식</h2>
+    <div class="row c1">
+      <label class="fld">비밀 제공 방향<select data-k="mutual"><option value="mutual">쌍방 (서로 비밀을 주고받음)</option><option value="one">일방 (갑이 을에게만 제공)</option></select></label>
+    </div>
+    <h2>② 갑</h2>
+    <div class="row">
+      <label class="fld">상호 / 성명<input data-k="aName"></label>
+      <label class="fld">대표자<input data-k="aRep"></label>
+      <label class="fld">사업자등록번호<input data-k="aBiz" inputmode="numeric"></label>
+      <label class="fld" style="grid-column:1/-1">주소<input data-k="aAddr"></label>
+    </div>
+    <h2>③ 을</h2>
+    <div class="row">
+      <label class="fld">상호 / 성명<input data-k="bName"></label>
+      <label class="fld">대표자<input data-k="bRep"></label>
+      <label class="fld">사업자등록번호<input data-k="bBiz" inputmode="numeric"></label>
+      <label class="fld" style="grid-column:1/-1">주소<input data-k="bAddr"></label>
+    </div>
+    <h2>④ 내용</h2>
+    <div class="row">
+      <label class="fld" style="grid-column:1/-1">비밀 제공 목적<input data-k="purpose" placeholder="예: 물류 시스템 공동 개발 협의 및 업무제휴 검토"></label>
+      <label class="fld" style="grid-column:1/-1">비밀정보 예시 <span class="hint">(쉼표로 구분)</span><input data-k="scope" placeholder="기술자료, 설계도, 원가·거래처 정보, 사업계획, 소스코드"></label>
+      <label class="fld">계약기간<select data-k="term"><option value="1">1년</option><option value="2">2년</option><option value="3">3년</option><option value="5">5년</option></select></label>
+      <label class="fld">종료 후 비밀유지 기간<select data-k="survive"><option value="1">1년</option><option value="2">2년</option><option value="3">3년</option><option value="5">5년</option><option value="pub">공지될 때까지</option></select></label>
+      <label class="fld">자료 반환·폐기 기한<select data-k="retDays"><option value="7">요청 후 7일</option><option value="14">요청 후 14일</option><option value="30">요청 후 30일</option></select></label>
+      <label class="fld num">위약금 (원) <span class="hint">비우면 조항 없음</span><input data-k="pen" inputmode="numeric"></label>
+      <label class="chk"><input type="checkbox" data-k="markReq" checked>비밀 표시(“대외비”) 또는 서면 확인한 정보만 대상</label>
+      <label class="chk"><input type="checkbox" data-k="noReverse" checked>역설계·분석 금지</label>
+      <label class="chk"><input type="checkbox" data-k="noPoach">인력 유인·채용 금지(1년)</label>
+      <label class="chk"><input type="checkbox" data-k="injunct" checked>금지청구(가처분) 조항</label>
+      <label class="fld">작성일<input type="date" data-k="signDate"></label>
+      <label class="fld">관할법원<input data-k="court" placeholder="예: 서울중앙지방법원"></label>
+      <label class="chk"><input type="checkbox" data-k="showTool">문서 하단에 작성 도구 표시</label>
+      <label class="fld" style="grid-column:1/-1">특약 사항<textarea data-k="extra"></textarea></label>
+    </div>
+    <div class="calc" id="ndaCalc"></div>
+    <ul class="checks" id="ndaChecks"></ul>
   </div>
 
   <!-- ══════════════ 사직서 · 퇴직 서류 입력 ══════════════ -->
@@ -916,14 +1138,29 @@ const DEF={
     msgAgree:'',msgName:'',msgPos:'',msgPhone:'',deferWhy:'r2',deferFrom:'',deferTo:'',deferDetail:'',signDate:''},
   tax:{cName:'',cRep:'',cType:'corp',cBiz:'',cTel:'',cEmail:'',cAddr:'',oName:'세무법인 한백택스',oRep:'차재영',oBiz:'522-85-00152',oTel:'02-2277-3101',oAddr:'서울특별시 중구 동호로 315, 신안빌딩 2층',oStaff:'',wBook:true,wVat:true,wWht:true,wIncome:true,wYear:false,wIns:false,wConsult:true,wSincere:false,wEtc:'',start:'',end:'',renew:'auto',fee:'',feeVat:'in',payDay:'10',payHow:'cms',confid:true,dataResp:true,capLiab:false,handover:true,eDoc:true,showTool:false,court:'',signDate:'',extra:'',confirm:null,agree:false,sigClient:'',sigAt:'',sigFor:''}
 };
+/* 2026-12-17 추가 서식 4종 */
+Object.assign(DEF,{
+  pay:{coName:'',coRep:'',coBiz:'',coAddr:'',artNo:'',limitDir:'',limitAud:'',decide:'board',payDay:'25',
+    pos1:'대표이사',sal1:'',note1:'상근',pos2:'사내이사',sal2:'',note2:'상근',pos3:'감사',sal3:'',note3:'',pos4:'',sal4:'',note4:'',
+    bonusPct:100,bonusWhen:'2',perf:true,perfPct:50,nonStd:true,dual:true,minutes:true,showTool:false,effDate:'',
+    meetDate:'',meetPlace:'',chair:'',shTotal:'',shAttend:'',shYes:'',exPos:'1',exBonus:'',exDom:false,exOther:''},
+  share:{coName:'',coBiz:'',coAddr:'',totalSh:'',shKind:'기명식 보통주식',par:'',cert:'n',board:true,sme:true,
+    sName:'',sType:'ind',sId:'',sTel:'',sAddr:'',big:'n',long:'y',bName:'',bType:'ind',bId:'',bTel:'',bAddr:'',rel:'none',bPrior:'',
+    qty:'',price:'',deposit:'',payDate:'',signDate:'',court:'',acct:'',warrant:true,confid:true,showTool:false,extra:'',fair:'',acq:''},
+  gift:{kind:'cash',gName:'',gId:'',gTel:'',gAddr:'',rName:'',rId:'',rTel:'',rAddr:'',rel:'up',minor:false,marry:false,lrName:'',
+    val:'',giveDate:'',acct:'',reAddr:'',reType:'',reArea:'',debt:'',debtDesc:'',prior:'',priorTax:'',signDate:'',court:'',showTool:false,extra:''},
+  nda:{mutual:'mutual',aName:'',aRep:'',aBiz:'',aAddr:'',bName:'',bRep:'',bBiz:'',bAddr:'',purpose:'',scope:'기술자료, 설계도, 원가·거래처 정보, 사업계획, 소스코드',
+    term:'2',survive:'3',retDays:'14',pen:'',markReq:true,noReverse:true,noPoach:false,injunct:true,signDate:'',court:'',showTool:false,extra:''}
+});
+const DOCS=['labor','loan','free','tax','exec','resign','audit','pay','share','gift','nda'];
 const LSKEY='hbt_contract_v1';
-let S={labor:JSON.parse(JSON.stringify(DEF.labor)),loan:JSON.parse(JSON.stringify(DEF.loan)),free:JSON.parse(JSON.stringify(DEF.free)),tax:JSON.parse(JSON.stringify(DEF.tax)),exec:JSON.parse(JSON.stringify(DEF.exec)),resign:JSON.parse(JSON.stringify(DEF.resign)),audit:JSON.parse(JSON.stringify(DEF.audit))};
-try{const r=localStorage.getItem(LSKEY);if(r){const o=JSON.parse(r);['labor','loan','free','tax','exec','resign','audit'].forEach(k=>{if(o[k])S[k]=Object.assign({},JSON.parse(JSON.stringify(DEF[k])),o[k]);});if(o.doc&&DEF[o.doc])doc=o.doc;}}catch(e){}
-function persist(){try{localStorage.setItem(LSKEY,JSON.stringify({doc,labor:S.labor,loan:S.loan,free:S.free,tax:S.tax,exec:S.exec,resign:S.resign,audit:S.audit}));}catch(e){}}
-const formOf=el=>el.closest('#form-labor')?'labor':el.closest('#form-loan')?'loan':el.closest('#form-tax')?'tax':el.closest('#form-exec')?'exec':el.closest('#form-resign')?'resign':el.closest('#form-audit')?'audit':'free';
+let S={};DOCS.forEach(k=>{S[k]=JSON.parse(JSON.stringify(DEF[k]));});
+try{const r=localStorage.getItem(LSKEY);if(r){const o=JSON.parse(r);DOCS.forEach(k=>{if(o[k])S[k]=Object.assign({},JSON.parse(JSON.stringify(DEF[k])),o[k]);});if(o.doc&&DEF[o.doc])doc=o.doc;}}catch(e){}
+function persist(){try{const o={doc};DOCS.forEach(k=>{o[k]=S[k];});localStorage.setItem(LSKEY,JSON.stringify(o));}catch(e){}}
+const formOf=el=>{const f=el.closest('[id^="form-"]');const k=f?f.id.slice(5):'';return DEF[k]?k:'free';};
 
 /* ═══════ 입력 바인딩 ═══════ */
-const MONEY_K=/^(base|amt|fee|exSal|exAnnual|shTotal|shAttend|shYes|annualPay|sev)$/;   /* 천 단위 쉼표로 보이는 칸 */
+const MONEY_K=/^(base|amt|fee|exSal|exAnnual|shTotal|shAttend|shYes|annualPay|sev|limitDir|limitAud|sal[1-4]|exBonus|exOther|totalSh|par|bPrior|qty|price|deposit|fair|acq|val|debt|prior|priorTax|pen)$/;   /* 천 단위 쉼표로 보이는 칸 */
 function bind(){
   document.querySelectorAll('[data-k]').forEach(el=>{
     const form=formOf(el);
@@ -959,11 +1196,11 @@ function renderAllow(){
 function addAllow(){S.labor.allow.push({name:'',amt:0,ordinary:true});renderAllow();render();}
 
 /* ═══════ 문서 전환 · 도구 ═══════ */
-function showDoc(d){doc=d;document.querySelectorAll('#docTabs button').forEach(b=>b.classList.toggle('on',b.dataset.doc===d));['labor','loan','free','tax','exec','resign','audit'].forEach(k=>{$('form-'+k).style.display=d===k?'':'none';});persist();render();}
+function showDoc(d){doc=d;document.querySelectorAll('#docTabs button').forEach(b=>b.classList.toggle('on',b.dataset.doc===d));DOCS.forEach(k=>{$('form-'+k).style.display=d===k?'':'none';});persist();render();}
 document.querySelectorAll('#docTabs button').forEach(b=>b.addEventListener('click',()=>showDoc(b.dataset.doc)));
 function mobPv(on){document.body.classList.toggle('showpv',on);document.querySelectorAll('.mobtab button').forEach((b,i)=>b.classList.toggle('on',(i%2===1)===on));}
 function copyText(){const t=$('sheet').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('본문을 복사했습니다.'),()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('본문을 복사했습니다.');});}
-function saveJson(){const name=(doc==='labor'?'근로계약서_'+(S.labor.wName||'미정'):doc==='loan'?(LOAN_KINDS[S.loan.kind]||LOAN_KINDS.std).h.replace(/[\s()→]+/g,'')+'_'+(S.loan.bName||'미정'):doc==='tax'?'세무대리약정서_'+(S.tax.cName||'미정'):doc==='exec'?'임원퇴직금지급규정_'+(S.exec.coName||'미정'):doc==='resign'?'사직서_'+(S.resign.wName||'미정'):doc==='audit'?'세무조사착수서류_'+(S.audit.tName||'미정'):'프리랜서계약서_'+(S.free.fName||'미정'))+'_'+today()+'.json';const blob=new Blob([JSON.stringify({doc,data:HBSeal.strip(S[doc])},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function saveJson(){const name=(doc==='labor'?'근로계약서_'+(S.labor.wName||'미정'):doc==='loan'?(LOAN_KINDS[S.loan.kind]||LOAN_KINDS.std).h.replace(/[\s()→]+/g,'')+'_'+(S.loan.bName||'미정'):doc==='tax'?'세무대리약정서_'+(S.tax.cName||'미정'):doc==='exec'?'임원퇴직금지급규정_'+(S.exec.coName||'미정'):doc==='resign'?'사직서_'+(S.resign.wName||'미정'):doc==='audit'?'세무조사착수서류_'+(S.audit.tName||'미정'):doc==='pay'?'임원보수지급규정_'+(S.pay.coName||'미정'):doc==='share'?'주식양도양수계약서_'+(S.share.coName||'미정'):doc==='gift'?'증여계약서_'+(S.gift.rName||'미정'):doc==='nda'?'비밀유지계약서_'+(S.nda.bName||'미정'):'프리랜서계약서_'+(S.free.fName||'미정'))+'_'+today()+'.json';const blob=new Blob([JSON.stringify({doc,data:HBSeal.strip(S[doc])},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 function loadJson(inp){const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=HBSeal.strip(JSON.parse(rd.result));const d=DEF[o.doc]?o.doc:'labor';S[d]=Object.assign({},DEF[d],o.data||{});if(d==='labor'){S[d].dayHours=Object.assign({},DEF.labor.dayHours,S[d].dayHours||{});S[d].allow=S[d].allow||[];}if(d==='exec'&&!Array.isArray(S[d].rows))S[d].rows=JSON.parse(JSON.stringify(DEF.exec.rows));if(d==='audit'&&!Array.isArray(S[d].members))S[d].members=JSON.parse(JSON.stringify(DEF.audit.members));showDoc(d);refill();render();}catch(e){alert('읽을 수 없는 파일입니다.');}inp.value='';};rd.readAsText(f);}
 function resetDoc(){if(!confirm('현재 문서의 입력을 모두 지웁니다.'))return;S[doc]=JSON.parse(JSON.stringify(DEF[doc]));persist();refill();render();}
 /* 근로계약 유형별 예시 — 「예시 채우기」가 지금 고른 유형에 맞춰 채운다 */
@@ -1002,6 +1239,11 @@ function fillSample(){
   else if(doc==='audit'){S.audit=Object.assign(JSON.parse(JSON.stringify(DEF.audit)),{tName:'주식회사 예시상사',tRep:'홍길동',tType:'corp',tBiz:'123-45-67891',tBirth:'1970-05-05',tTel:'02-000-0000',tEmail:'admin@example.com',tAddr:'서울특별시 중구 ○○로 00, 0층',
     office:'서울지방국세청',team:'조사○국 조사○과 ○팀 · 02-000-0000',aKind:'법인세 정기',aTax:'법인세',aPeriod:'2023.1.1. ~ 2024.12.31. 사업연도',noticeDate:today(),aStart:addDays(today(),20),aEnd:addDays(today(),39),givePlace:'납세자 사업장',
     msgName:'홍길동',msgPos:'대표이사',msgPhone:'010-0000-0000',signDate:addDays(today(),20),deferFrom:addDays(today(),20),deferTo:addDays(today(),50),deferDetail:'대표이사 수술 후 입원(약 4주 예정) — 진단서·입원확인서 첨부'});}
+  else if(doc==='pay'){S.pay=Object.assign(JSON.parse(JSON.stringify(DEF.pay)),{coName:'주식회사 예시상사',coRep:'홍길동',coBiz:'123-45-67891',coAddr:'서울특별시 중구 ○○로 00, 0층',artNo:'36',limitDir:600000000,limitAud:40000000,sal1:240000000,sal2:120000000,sal3:30000000,effDate:today(),meetDate:today(),meetPlace:'본점 회의실',chair:'대표이사 홍길동',shTotal:20000,shAttend:18000,shYes:18000,exPos:'1',exBonus:200000000});}
+  else if(doc==='share'){S.share=Object.assign({},DEF.share,{coName:'주식회사 예시상사',coBiz:'123-45-67891',coAddr:'서울특별시 중구 ○○로 00, 0층',totalSh:20000,par:5000,sName:'홍길동',sId:'1965-05-05',sTel:'010-0000-0000',sAddr:'서울특별시 중구 ○○로 00',big:'y',bName:'홍예시',bId:'1992-07-07',bTel:'010-0000-0000',bAddr:'서울특별시 성동구 ○○로 00',rel:'rel',bPrior:2000,qty:4000,price:50000,deposit:20000000,payDate:addMonths(today(),1),signDate:today(),court:'서울중앙지방법원',acct:'○○은행 000-000-000000 홍길동',fair:62000,acq:5000});}
+  else if(doc==='gift'){const k0=S.gift.kind;S.gift=Object.assign({},DEF.gift,{kind:k0,gName:'홍부모',gId:'1960-03-03',gTel:'010-0000-0000',gAddr:'서울특별시 중구 ○○로 00',rName:'홍자녀',rId:'1992-04-04',rTel:'010-0000-0000',rAddr:'서울특별시 성동구 ○○로 00',rel:'up',giveDate:today(),signDate:today(),court:'서울중앙지방법원'},
+    k0==='cash'?{val:100000000,acct:'홍자녀 · ○○은행 000-000-000000'}:{val:900000000,reAddr:'서울특별시 ○○구 ○○동 000-00 ○○아파트 000동 000호',reType:'아파트(집합건물)',reArea:'전용 84.95㎡',debt:k0==='burden'?300000000:'',debtDesc:k0==='burden'?'○○은행 주택담보대출(근저당 채권최고액 3억6천만원)':''});}
+  else if(doc==='nda'){S.nda=Object.assign({},DEF.nda,{aName:'주식회사 예시상사',aRep:'홍길동',aBiz:'123-45-67891',aAddr:'서울특별시 중구 ○○로 00, 0층',bName:'주식회사 한빛예시',bRep:'김예시',bBiz:'234-56-78901',bAddr:'경기도 성남시 분당구 ○○로 00',purpose:'물류 관리 시스템 공동 개발 및 업무제휴 검토',signDate:today(),court:'서울중앙지방법원'});}
   else if(doc==='tax'){S.tax=Object.assign({},DEF.tax,{cName:'주식회사 예시상사',cRep:'홍길동',cType:'corp',cBiz:'123-45-67891',cTel:'02-000-0000',cEmail:'admin@example.com',cAddr:'서울특별시 중구 ○○로 00, 0층',start:today(),fee:330000,feeVat:'in',court:'서울중앙지방법원',signDate:today()});}
   else{const k0=LOAN_KINDS[S.loan.kind]?S.loan.kind:'std';S.loan=Object.assign({},DEF.loan,{lTel:'010-0000-0000',lAddr:'서울특별시 중구 ○○로 00',bTel:'010-0000-0000',bAddr:'서울특별시 강남구 ○○로 00',loanDate:today(),dueDate:addMonths(today(),24),lateRate:12,court:'서울중앙지방법원',signDate:today()},LOAN_SAMPLE[k0],{kind:k0});}
   persist();refill();render();
@@ -1012,7 +1254,10 @@ function fromBoard(){
   const pick=prompt('불러올 거래처 번호를 입력하십시오.\n\n'+cl.map((c,i)=>(i+1)+'. '+c.name+(c.rep?' ('+c.rep+')':'')).join('\n'));
   const c=cl[(+pick||0)-1];if(!c)return;
   if(doc==='audit'){Object.assign(S.audit,{tName:c.name,tRep:c.rep||'',tBiz:c.biz||'',tTel:c.tel||'',tAddr:c.addr||S.audit.tAddr,tType:(c.type||'').indexOf('법인')>=0?'corp':'biz'});}
-  else if(doc==='labor'||doc==='free'||doc==='exec'||doc==='resign'){Object.assign(S[doc],{coName:c.name,coRep:c.rep||'',coBiz:c.biz||'',coTel:c.tel||'',coAddr:c.addr||S[doc].coAddr});}
+  else if(doc==='labor'||doc==='free'||doc==='exec'||doc==='resign'||doc==='pay'){Object.assign(S[doc],{coName:c.name,coRep:c.rep||'',coBiz:c.biz||'',coTel:c.tel||'',coAddr:c.addr||S[doc].coAddr});}
+  else if(doc==='share'){Object.assign(S.share,{coName:c.name,coBiz:c.biz||'',coAddr:c.addr||S.share.coAddr});}
+  else if(doc==='nda'){Object.assign(S.nda,{aName:c.name,aRep:c.rep||'',aBiz:c.biz||'',aAddr:c.addr||S.nda.aAddr});}
+  else if(doc==='gift'){alert('증여계약서는 개인 사이 계약이라 거래처를 불러오지 않습니다. 증여자·수증자를 직접 입력하십시오.');return;}
   else if(doc==='tax'){Object.assign(S.tax,{cName:c.name,cRep:c.rep||'',cBiz:c.biz||'',cTel:c.tel||'',cAddr:c.addr||S.tax.cAddr,cType:(c.type||'').indexOf('법인')>=0?'corp':'biz'});}
   else{const isCorp=(c.type||'').indexOf('법인')>=0;Object.assign(S.loan,{lName:c.name,lType:isCorp?'corp':'biz',lId:c.biz||'',lTel:c.tel||'',lAddr:c.addr||S.loan.lAddr});}
   persist();refill();render();
@@ -1709,7 +1954,11 @@ const SIG_ROLES={
   free:[{r:'co',l:'위탁자(갑) 대표자',who:d=>[d.coName,d.coRep]},{r:'f',l:'수탁자(을)',who:d=>[d.fName]}],
   exec:[{r:'co',l:'주주총회 의장 겸 대표이사',who:d=>[d.coName,d.coRep]}],
   resign:[{r:'w',l:'근로자(제출인·수령인)',who:d=>[d.wName]},{r:'co',l:'회사 대표',who:d=>[d.coName,d.coRep]}],
-  audit:[{r:'t',l:'납세자(위임자·대표자)',who:d=>[d.tName,d.tRep]},{r:'ag',l:'세무대리인(청렴서약서)',who:d=>[d.agName]}]
+  audit:[{r:'t',l:'납세자(위임자·대표자)',who:d=>[d.tName,d.tRep]},{r:'ag',l:'세무대리인(청렴서약서)',who:d=>[d.agName]}],
+  pay:[{r:'co',l:'대표이사(주주총회 의장)',who:d=>[d.coName,d.coRep]}],
+  share:[{r:'s',l:'양도인(갑)',who:d=>[d.sName]},{r:'b',l:'양수인(을)',who:d=>[d.bName]}],
+  gift:[{r:'g',l:'증여자(갑)',who:d=>[d.gName]},{r:'r',l:'수증자(을)',who:d=>[d.rName]},{r:'lr',l:'수증자 법정대리인',who:d=>[d.lrName],on:d=>!!d.minor}],
+  nda:[{r:'a',l:'갑 대표자',who:d=>[d.aName,d.aRep]},{r:'b',l:'을 대표자',who:d=>[d.bName,d.bRep]}]
 };
 const SG=(form,role,txt)=>{const x=S[form]&&S[form].sigs&&S[form].sigs[role];return x&&/^data:image\//.test(x.img||'')?'<img class="sigimg" alt="서명" src="'+x.img+'">':txt;};
 function docSigKey(form){const o=Object.assign({},S[form]);delete o.sigs;delete o.showTool;const t=JSON.stringify(o);let h=5381;for(let i=0;i<t.length;i++)h=(h*33+t.charCodeAt(i))>>>0;return h.toString(36);}
@@ -2326,7 +2575,291 @@ function printOne(i){
 }
 window.addEventListener('beforeprint',()=>{if(!printOneOn)document.body.classList.remove('print-one');});
 window.addEventListener('afterprint',()=>{printOneOn=false;document.body.classList.remove('print-one');});
-function render(){$('sheet').classList.toggle('multi',doc==='audit');if(doc==='labor')renderLabor();else if(doc==='loan')renderLoan();else if(doc==='tax')renderTax();else if(doc==='exec')renderExec();else if(doc==='resign')renderResign();else if(doc==='audit')renderAudit();else renderFree();refreshSigs();}
+/* ═══════ 추가 서식 공통 ═══════ */
+const isoOf=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const monthEndAfter=(iso,k)=>{const t=new Date(iso+'T00:00:00');return isoOf(new Date(t.getFullYear(),t.getMonth()+k+1,0));};          /* 그 달 말일부터 k개월 */
+const halfEndAfter2=iso=>{const t=new Date(iso+'T00:00:00');return isoOf(new Date(t.getFullYear(),(t.getMonth()<6?6:12)+2,0));};    /* 반기 말일부터 2개월 */
+const pct=(a,b)=>b?(a/b*100).toFixed(2)+'%':'-';
+const toolFoot=d=>d.showTool?'<div class="foot">세무법인 한백택스 계약서 작성기 · 02-2277-3101 · hb090@hanbaektax.kr</div>':'';
+const putChecks=(id,L)=>{$(id).innerHTML=L.map(x=>'<li class="'+x.lv+'">'+x.t+'</li>').join('');};
+
+/* ═══════ 임원 보수·상여 지급규정 ═══════
+ * 상법 제388조(이사 보수 — 정관에 없으면 주주총회 결의)·제415조(감사 준용)·제368조 ①(보통결의)
+ * 법인세법 시행령 제43조 ①(이익처분 상여)·②(급여지급기준 초과 상여)·③(지배주주등 임원 초과 보수)·④(비상근 임원)·⑦(지배주주등) */
+const payRows=d=>[1,2,3,4].map(i=>({i,pos:d['pos'+i]||'',sal:+d['sal'+i]||0,note:d['note'+i]||''})).filter(r=>r.pos&&r.sal);
+function payCalc(d){
+  const rows=payRows(d),isAud=r=>/감사/.test(r.pos);
+  const sumDir=rows.filter(r=>!isAud(r)).reduce((a,r)=>a+r.sal,0),sumAud=rows.filter(isAud).reduce((a,r)=>a+r.sal,0);
+  const sel=rows.find(r=>String(r.i)===String(d.exPos))||null;
+  const rate=(+d.bonusPct||0)+(d.perf?(+d.perfPct||0):0);
+  const bLimit=sel?Math.floor(sel.sal*rate/100):0,bonus=+d.exBonus||0,bOver=sel?Math.max(0,bonus-bLimit):0;
+  const pay=sel?sel.sal+Math.min(bonus,bLimit):0,domOver=d.exDom&&+d.exOther?Math.max(0,pay-(+d.exOther)):0;
+  return {rows,sumDir,sumAud,sel,rate,bLimit,bonus,bOver,pay,domOver};
+}
+function payChecks(d,c){
+  const L=[];const add=(lv,t)=>L.push({lv,t});
+  const miss=[['coName','상호'],['coRep','대표이사'],['limitDir','이사 보수 한도']].filter(([k])=>!d[k]).map(([,n])=>n);
+  if(!c.rows.length)miss.push('직위별 기본연봉');
+  if(miss.length)add('err','<b>필수 기재 누락</b>: '+miss.join(', '));
+  if(d.coBiz&&!bizOk(d.coBiz))add('warn','사업자등록번호 형식이 맞지 않습니다: '+esc(d.coBiz));
+  if(+d.limitDir&&c.sumDir>+d.limitDir)add('err','이사 기본연봉 합계 '+fmt(c.sumDir)+'원이 주주총회 한도 '+fmt(d.limitDir)+'원을 넘습니다(상여 포함 전). 한도를 올리거나 연봉을 낮추십시오 — 상법 제388조.');
+  if(+d.limitAud&&c.sumAud>+d.limitAud)add('err','감사 기본연봉 합계 '+fmt(c.sumAud)+'원이 감사 보수 한도 '+fmt(d.limitAud)+'원을 넘습니다 — 상법 제415조·제388조.');
+  if(+d.limitDir&&c.sumDir&&c.sumDir<=+d.limitDir){const room=+d.limitDir-c.sumDir;add('ok','이사 기본연봉 합계 '+fmt(c.sumDir)+'원 — 한도 안(남은 한도 '+fmt(room)+'원). 상여까지 합한 연 보수 총액도 한도 안이어야 합니다.');}
+  if(c.sel&&c.bonus){
+    if(c.bOver)add('err','<b>상여 손금불산입</b>: '+esc(c.sel.pos)+' 상여 '+fmt(c.bonus)+'원 중 지급기준(기본연봉 '+fmt(c.sel.sal)+'원 × '+c.rate+'% = '+fmt(c.bLimit)+'원) 초과분 <b>'+fmt(c.bOver)+'원</b>은 손금에 산입하지 않습니다 — 법인세법 시행령 제43조 ②. 초과분은 상여로 소득처분되어 근로소득세 대상입니다.');
+    else add('ok',esc(c.sel.pos)+' 상여 '+fmt(c.bonus)+'원 — 지급기준 한도 '+fmt(c.bLimit)+'원 이내(법인세법 시행령 제43조 ②).');
+  }
+  if(d.exDom){
+    if(c.domOver)add('err','<b>지배주주등 임원 초과 보수</b>: 같은 직위 다른 임원 보수('+fmt(d.exOther)+'원)보다 '+fmt(c.domOver)+'원 많습니다. 정당한 사유가 없으면 초과분은 손금불산입 — 법인세법 시행령 제43조 ③. 직무·책임·성과 차이를 이사회 의사록에 남기십시오.');
+    else if(+d.exOther)add('ok','지배주주등 임원 보수가 같은 직위 다른 임원 보수 이하입니다(법인세법 시행령 제43조 ③).');
+    else add('info','지배주주등(1% 이상 보유 + 특수관계자 합계 최대주주, 법인세법 시행령 제43조 ⑦) 임원에게 같은 직위의 다른 임원보다 많은 보수를 정당한 사유 없이 주면 초과분은 손금불산입입니다(같은 조 ③). 비교 대상이 있으면 입력하십시오.');
+  }
+  add('info','이익처분(잉여금 처분)으로 주는 상여는 손금이 아닙니다(법인세법 시행령 제43조 ①). 성과상여는 지표와 지급률을 결산 전에 이사회 결의로 정해 두고, 결산 뒤 이익을 보고 금액을 정하지 마십시오.');
+  if(d.nonStd)add('info','비상근 임원 보수도 손금이지만, 부당행위계산 부인(법인세법 제52조)에 해당하면 제외됩니다(법인세법 시행령 제43조 ④). 실제 직무 수행 기록을 남기십시오.');
+  const T=+d.shTotal,A=+d.shAttend,Y=+d.shYes;
+  if(d.minutes){
+    if(!T||!A||!Y)add('warn','주주총회 주식수(발행·출석·찬성)를 넣으면 보통결의 요건을 점검합니다.');
+    else if(A>T||Y>A)add('err','주식수가 맞지 않습니다(찬성 ≤ 출석 ≤ 발행주식 총수).');
+    else if(Y*2>A&&Y*4>=T)add('ok','보통결의 충족: 찬성 '+fmt(Y)+'주 — 출석 의결권 과반수 + 발행주식총수 1/4 이상(상법 제368조 ①).');
+    else add('err','보통결의 미달: 출석 의결권 과반수와 발행주식총수 1/4 이상 찬성이 모두 필요합니다(상법 제368조 ①).');
+  }
+  if(!d.effDate)add('warn','시행일이 비어 있습니다. 상여 지급 전 사업연도 초에 시행하는 것이 안전합니다.');
+  return L;
+}
+function renderPay(){
+  const d=S.pay,c=payCalc(d);
+  $('payCalc').innerHTML=c.rows.length?('이사 기본연봉 합계 <b>'+fmt(c.sumDir)+'원</b>'+(c.sumAud?' · 감사 <b>'+fmt(c.sumAud)+'원</b>':'')+(c.sel?' · '+esc(c.sel.pos)+' 상여 한도 <b>'+fmt(c.bLimit)+'원</b>('+c.rate+'%)'+(c.bOver?' · 손금불산입 <b>'+fmt(c.bOver)+'원</b>':''):'')):'직위별 기본연봉을 넣으면 한도·상여 손금을 계산합니다.';
+  putChecks('payChecks',payChecks(d,c));
+  $('sheet').innerHTML=payHtml(d,c);
+}
+function payHtml(d,c){
+  let n=0;const art=t=>'<h2>제'+(++n)+'조 ('+t+')</h2>';
+  const co=esc(d.coName||'________'),payT=d.payDay==='last'?'매월 말일':'매월 '+d.payDay+'일';
+  const whenT={2:'설날과 추석이 속하는 달에 2회로 나누어',4:'매 분기 마지막 달에 4회로 나누어',1:'매년 12월에'}[d.bonusWhen]||'';
+  const rowsT='<table><tr><th>직위</th><th>기본연봉(원)</th><th>월 지급액(원)</th><th>비고</th></tr>'+(c.rows.length?c.rows.map(r=>'<tr><td class="c">'+esc(r.pos)+'</td><td class="r">'+fmt(r.sal)+'</td><td class="r">'+fmt(Math.floor(r.sal/12))+'</td><td>'+esc(r.note)+'</td></tr>').join(''):'<tr><td class="c">&nbsp;</td><td></td><td></td><td></td></tr>')+'</table>';
+  let h='<h1>임원 보수 및 상여금 지급규정</h1>'+
+  art('목적')+'<p>이 규정은 '+co+'(이하 "회사"라 한다) 정관 제'+esc(d.artNo||'__')+'조 및 「상법」 제388조에 따라 임원의 보수와 상여금의 지급 기준을 정함을 목적으로 한다.</p>'+
+  art('적용 범위')+'<p>① 이 규정에서 "임원"이란 주주총회에서 선임된 이사와 감사를 말한다.</p>'+(d.dual?'<p>② 사용인을 겸직하는 임원이 사용인으로서 받는 급여는 회사의 급여 규정에 따르며, 이 규정의 보수와 구분하여 지급한다.</p>':'')+
+  art('보수 한도')+'<p>① 이사의 보수 총액은 연 금 '+fmt(d.limitDir||0)+'원, 감사의 보수 총액은 연 금 '+fmt(d.limitAud||0)+'원 이내에서 주주총회의 결의로 정한 금액으로 한다.</p><p>② '+(d.decide==='gm'?'임원 개인별 보수는 이 규정에 따라 주주총회에서 정한다.':'임원 개인별 보수는 제1항의 한도 안에서 이 규정에 따라 이사회 결의로 정한다.')+'</p>'+
+  art('보수의 구성')+'<p>임원의 보수는 기본연봉, 정기상여금'+(d.perf?' 및 성과상여금':'')+'으로 구성하며, 이 규정에서 정하지 아니한 명목의 상여금은 지급하지 아니한다.</p>'+
+  art('기본연봉')+'<p>① 직위별 기본연봉은 다음과 같다.</p>'+rowsT+'<p>② 기본연봉은 그 12분의 1을 '+payT+'에 지급한다.</p><p>③ 월 중에 선임되거나 퇴임한 임원의 그 달 보수는 재임 일수에 따라 일할 계산한다.</p>'+
+  art('정기상여금')+'<p>정기상여금은 기본연봉의 '+(+d.bonusPct||0)+'% 이내에서 '+whenT+' 지급한다. 지급 기준일 현재 재임하지 아니한 임원에게는 지급하지 아니한다.</p>'+
+  (d.perf?art('성과상여금')+'<p>① 이사회는 매 사업연도 개시 후 3개월 이내에 그 사업연도의 성과지표(매출액·영업이익 등)와 달성도별 지급률을 결의한다.</p><p>② 성과상여금은 제1항의 지표 달성도에 따라 기본연봉의 '+(+d.perfPct||0)+'% 이내에서 정하며, 해당 사업연도 결산 확정 후 3개월 이내에 지급한다.</p><p>③ 결산 후 이익잉여금 처분으로 상여금을 지급하지 아니한다.</p>':'')+
+  (d.nonStd?art('비상근 임원')+'<p>비상근 임원의 보수는 직무 수행의 정도에 상응하는 금액으로 하며, 제5조의 표에 비상근으로 표시한다.</p>':'')+
+  art('지급 제한')+'<p>법령 또는 정관 위반으로 해임되거나 회사에 중대한 손해를 끼친 임원에게는 이사회 결의로 상여금의 전부 또는 일부를 지급하지 아니할 수 있다.</p>'+
+  art('개정')+'<p>이 규정은 주주총회의 결의로 개정한다. 다만, 제3조의 한도 안에서 개인별 금액을 조정하는 것은 '+(d.decide==='gm'?'주주총회':'이사회')+' 결의로 한다.</p>'+
+  '<h2>부칙</h2><p>이 규정은 '+kd(d.effDate)+'부터 시행한다.</p>'+
+  '<div class="sign"><table class="party"><tr><td>회사</td><td>'+esc(d.coName)+'</td></tr><tr><td>본점</td><td>'+esc(d.coAddr)+'</td></tr><tr><td>대표이사</td><td>'+esc(d.coRep)+' '+SG('pay','co','<span class="stamp">(인)</span>')+'</td></tr></table></div>';
+  if(d.minutes){
+    h+='<div class="pb"></div><h1>임시주주총회 의사록</h1>'+
+    '<table class="party"><tr><td>일시</td><td>'+kd(d.meetDate)+'</td></tr><tr><td>장소</td><td>'+esc(d.meetPlace)+'</td></tr><tr><td>발행주식 총수</td><td>'+fmt(d.shTotal||0)+'주</td></tr><tr><td>출석 주식수</td><td>'+fmt(d.shAttend||0)+'주</td></tr><tr><td>의장</td><td>'+esc(d.chair)+'</td></tr></table>'+
+    '<p>의장은 위와 같이 법정 수 이상의 주주가 출석하였으므로 총회가 적법하게 성립되었음을 선포하고 다음 의안을 부의하다.</p>'+
+    '<h2>제1호 의안: 임원 보수 한도 승인의 건</h2><p>의장은 이사 보수 총액 한도를 연 '+fmt(d.limitDir||0)+'원, 감사 보수 총액 한도를 연 '+fmt(d.limitAud||0)+'원으로 정할 것을 제안하고 그 찬반을 물은바, 출석 주식 중 '+fmt(d.shYes||0)+'주의 찬성으로 원안대로 승인 가결하다.</p>'+
+    '<h2>제2호 의안: 임원 보수 및 상여금 지급규정 승인의 건</h2><p>의장은 별첨 「임원 보수 및 상여금 지급규정」을 '+kd(d.effDate)+'부터 시행할 것을 제안하고 그 찬반을 물은바, 출석 주식 중 '+fmt(d.shYes||0)+'주의 찬성으로 원안대로 승인 가결하다.</p>'+
+    '<p>의장은 이상으로 의안 전부의 심의를 마쳤으므로 폐회를 선언하다. 위 의사의 경과와 결과를 명확히 하기 위하여 이 의사록을 작성하고 의장과 출석한 이사가 기명날인하다.</p>'+
+    '<div class="sign"><p style="text-align:center;margin:10pt 0">'+kd(d.meetDate)+'</p><table class="party"><tr><td>회사</td><td>'+esc(d.coName)+'</td></tr><tr><td>의장 겸 대표이사</td><td>'+esc(d.coRep)+' '+SG('pay','co','<span class="stamp">(인)</span>')+'</td></tr><tr><td>이사</td><td><span class="stamp">(인)</span></td></tr></table></div>';
+  }
+  return h+toolFoot(d);
+}
+
+/* ═══════ 비상장주식 양도·양수 계약서 ═══════
+ * 소득세법 제94조 ① 3호 나목·제103조 ①(기본공제 250만원)·제104조 ① 11호(세율)·제105조 ① 2호(반기 말일부터 2개월 예정신고)
+ * 지방세법 제103조의3 ① 11호(지방소득세 = 소득세율의 1/10), 증권거래세법 제3조 3호·제8조 ①(0.35%)·제10조 ① 2호
+ * 소득세법 시행령 제167조 ③·법인세법 시행령 제88조 ③(시가 차이 3억원 또는 5%), 상증법 제35조 ①·령 제26조 ②~⑤(저가양수·고가양도)
+ * 상법 제335조(양도 제한·주권발행 전 양도)·제337조 ①(명의개서), 지방세법 제7조 ⑤(과점주주 간주취득), 지방세기본법 제46조, 법인세법 제119조 */
+function shareTaxOf(base,d){
+  if(d.big==='y'){if(d.long==='n'&&!d.sme)return {t:base*0.3,r:'30%(대주주·1년 미만·중소기업 외)'};return base<=3e8?{t:base*0.2,r:'20%(대주주, 과표 3억원 이하)'}:{t:6e7+(base-3e8)*0.25,r:'6천만원 + 3억원 초과분 25%(대주주)'};}
+  return d.sme?{t:base*0.1,r:'10%(중소기업·대주주 아님)'}:{t:base*0.2,r:'20%(중소기업 외·대주주 아님)'};
+}
+function shareCalc(d){
+  const qty=+d.qty||0,price=+d.price||0,amt=qty*price,dep=+d.deposit||0,bal=amt-dep,tot=+d.totalSh||0;
+  const fairT=(+d.fair||0)*qty,diff=d.fair?((+d.fair)-price)*qty:0,abs=Math.abs(diff);
+  const gain=+d.acq>0&&price?(price-(+d.acq))*qty:null;
+  const base=gain==null?0:Math.max(0,gain-2500000);
+  const T=shareTaxOf(base,d),tax=Math.floor(T.t),local=Math.floor(tax*0.1);
+  const stx=Math.floor(amt*0.0035);
+  const before=+d.bPrior||0,after=before+qty;
+  let gift=0,thr=0;
+  if(d.fair&&abs){if(d.rel==='rel'){thr=Math.min(fairT*0.3,3e8);gift=abs>=thr?abs-thr:0;}else{thr=fairT*0.3;gift=abs>=thr?Math.max(0,abs-3e8):0;}}
+  const unfair=d.rel==='rel'&&d.fair&&abs>0&&(abs>=3e8||abs>=fairT*0.05);
+  return {qty,price,amt,dep,bal,tot,fairT,diff,abs,gain,base,tax,local,rateT:T.r,stx,before,after,gift:Math.floor(gift),thr,unfair,due:d.payDate?halfEndAfter2(d.payDate):''};
+}
+function shareChecks(d,c){
+  const L=[];const add=(lv,t)=>L.push({lv,t});
+  const miss=[['coName','발행회사'],['sName','양도인'],['bName','양수인'],['qty','양도 주식수'],['price','1주당 양도가액'],['payDate','잔금일']].filter(([k])=>!d[k]).map(([,n])=>n);
+  if(miss.length)add('err','<b>필수 기재 누락</b>: '+miss.join(', '));
+  if(d.coBiz&&!bizOk(d.coBiz))add('warn','발행회사 사업자등록번호 형식이 맞지 않습니다: '+esc(d.coBiz));
+  if(c.tot&&c.qty>c.tot)add('err','양도 주식수가 발행주식 총수보다 많습니다.');
+  if(c.dep>c.amt&&c.amt)add('err','계약금이 양도대금 총액보다 큽니다.');
+  if(d.board)add('warn','<b>양도 승인</b>: 정관에 이사회 승인 규정이 있으면 승인 없는 양도는 회사에 효력이 없습니다(상법 제335조 ①②). 잔금 전에 이사회 의사록을 받으십시오.');
+  if(d.cert==='n')add('info','주권 미발행 주식은 회사 성립 후 또는 신주 납입기일 후 6개월이 지나면 주권 없이 양도할 수 있습니다(상법 제335조 ③). 회사에 대항하려면 주주명부 명의개서를 해야 합니다(상법 제337조 ①).');
+  if(d.sType==='ind'&&c.gain!=null){
+    add(c.gain>0?'ok':'info','<b>양도소득세(추정)</b>: 양도차익 '+fmt(c.gain)+'원 − 기본공제 250만원 = 과세표준 '+fmt(c.base)+'원 × '+c.rateT+' = <b>'+fmt(c.tax)+'원</b> + 지방소득세 '+fmt(c.local)+'원 — 소득세법 제103조 ①·제104조 ① 11호, 지방세법 제103조의3 ① 11호. 필요경비(증권거래세·수수료)와 같은 해 다른 주식 양도는 반영하지 않았습니다.');
+  }else if(d.sType==='corp')add('info','양도인이 법인이면 양도차익은 법인세 과세표준에 포함되며 양도소득세 예정신고는 하지 않습니다.');
+  if(c.amt)add('info','<b>증권거래세</b>: 양도가액 '+fmt(c.amt)+'원 × 0.35% = <b>'+fmt(c.stx)+'원</b>, 장외 양도는 양도인이 납세의무자입니다(증권거래세법 제3조 3호·제8조 ①).');
+  if(c.due)add('warn','<b>신고 기한</b>: 양도소득세 예정신고와 증권거래세 신고 모두 잔금일(양도일)이 속하는 반기 말일부터 2개월 — <b>'+kd(c.due)+'</b>까지(소득세법 제105조 ① 2호, 증권거래세법 제10조 ① 2호).');
+  if(d.fair){
+    if(c.unfair)add('err','<b>부당행위계산</b>: 특수관계인 사이 거래로 시가와 차이 '+fmt(c.abs)+'원이 3억원 이상이거나 시가의 5% 이상입니다. 양도가액이 시가로 다시 계산될 수 있습니다(소득세법 시행령 제167조 ③, 법인 거래는 법인세법 시행령 제88조 ③).');
+    if(c.gift)add('err','<b>증여세</b>: '+(c.diff>0?'저가양수 — 양수인(을)':'고가양도 — 양도인(갑)')+'에게 증여재산가액 약 <b>'+fmt(c.gift)+'원</b>(차액 '+fmt(c.abs)+'원 − '+(d.rel==='rel'?'시가 30%와 3억원 중 적은 금액':'3억원')+')이 생깁니다 — 상증법 제35조 ①, 시행령 제26조. 시가는 대금청산일 기준 평가액입니다.');
+    else if(c.abs)add('ok','시가와의 차이 '+fmt(c.abs)+'원 — 상증법 제35조 증여 기준('+fmt(Math.floor(c.thr))+'원) 미만.');
+    else add('ok','양도가액이 시가와 같습니다.');
+  }else add('warn','1주당 시가(상증법 평가액)를 넣으면 저가·고가 거래의 증여세·부당행위계산을 점검합니다. 비상장주식은 보충적 평가방법(순손익가치·순자산가치 가중평균)으로 평가합니다.');
+  if(c.tot){
+    const b=c.before/c.tot,a=c.after/c.tot;
+    if(b<=0.5&&a>0.5)add('err','<b>과점주주</b>: 양수 후 을과 특수관계인 지분이 '+pct(c.after,c.tot)+'로 50%를 넘습니다. 법인이 가진 부동산 등을 취득한 것으로 보아 취득세가 과세되고(지방세법 제7조 ⑤), 법인 체납 시 제2차 납세의무를 질 수 있습니다(지방세기본법 제46조).');
+    else add('info','양수 후 을과 특수관계인 지분 '+pct(c.after,c.tot)+' (양수 전 '+pct(c.before,c.tot)+').');
+  }
+  add('info','발행회사는 법인세 신고기한까지 주식등변동상황명세서를 제출합니다(법인세법 제119조). 양수인 명의개서 후 주주명부를 정리하십시오.');
+  if(!d.signDate)add('warn','작성일이 비어 있습니다.');
+  return L;
+}
+function renderShare(){
+  const d=S.share,c=shareCalc(d);
+  $('shareCalc').innerHTML=c.amt?('양도대금 <b>'+fmt(c.amt)+'원</b> · 잔금 <b>'+fmt(c.bal)+'원</b> · 증권거래세 <b>'+fmt(c.stx)+'원</b>'+(d.sType==='ind'&&c.gain!=null?' · 양도소득세(추정) <b>'+fmt(c.tax+c.local)+'원</b>':'')+(c.due?' · 신고 기한 <b>'+c.due+'</b>':'')):'주식수와 1주당 양도가액을 넣으면 대금·세금이 계산됩니다.';
+  putChecks('shareChecks',shareChecks(d,c));
+  $('sheet').innerHTML=shareHtml(d,c);
+}
+function shareHtml(d,c){
+  let n=0;const art=t=>'<h2>제'+(++n)+'조 ('+t+')</h2>';
+  const nTax=d.sType==='corp'?'법인세':'양도소득세(개인지방소득세 포함)';
+  const h='<h1>주식 양도·양수 계약서</h1>'+
+  '<p>양도인 <b>'+esc(d.sName||'________')+'</b>(이하 "갑"이라 한다)과 양수인 <b>'+esc(d.bName||'________')+'</b>(이하 "을"이라 한다)은 갑이 소유한 아래 회사의 주식을 을에게 양도하는 데 관하여 다음과 같이 계약을 체결한다.</p>'+
+  art('양도 대상')+'<table><tr><th>발행회사</th><td>'+esc(d.coName)+(d.coBiz?' (사업자등록번호 '+esc(d.coBiz)+')':'')+'</td></tr><tr><th>본점</th><td>'+esc(d.coAddr)+'</td></tr><tr><th>주식의 종류</th><td>'+esc(d.shKind)+(d.par?' (1주의 금액 '+fmt(d.par)+'원)':'')+'</td></tr><tr><th>양도 주식수</th><td>'+fmt(c.qty)+'주'+(c.tot?' (발행주식 총수 '+fmt(c.tot)+'주의 '+pct(c.qty,c.tot)+')':'')+'</td></tr></table>'+
+  art('양도대금')+'<p>양도대금은 1주당 금 '+fmt(c.price)+'원, 총 금 '+fmt(c.amt)+'원('+hangulMoney(c.amt)+')으로 한다.</p>'+
+  art('대금의 지급')+'<p>① 을은 계약금 금 '+fmt(c.dep)+'원을 이 계약 체결과 동시에 지급한다.</p><p>② 을은 잔금 금 '+fmt(c.bal)+'원을 '+kd(d.payDate)+'에 제4조의 이전 절차와 동시에 지급한다.</p><p>③ 대금은 갑이 지정한 계좌('+esc(d.acct||'________')+')로 지급한다.</p>'+
+  art('주식의 이전')+(d.cert==='y'?'<p>① 갑은 잔금을 받음과 동시에 양도 주식의 주권을 을에게 교부한다.</p>':'<p>① 갑은 잔금을 받음과 동시에 회사에 주식 양도 사실을 통지하고, 을이 명의개서를 청구하는 데 필요한 서류를 을에게 교부한다.</p>')+'<p>② 갑과 을은 잔금 지급일부터 지체 없이 회사의 주주명부에 을의 명의로 명의개서가 되도록 협력한다.</p><p>③ 잔금 지급일까지 발생한 배당 등 주주의 권리는 '+(d.cert==='y'?'주권 교부 전':'명의개서 전')+'이라도 그 기준일에 따라 귀속한다.</p>'+
+  (d.board?(art('양도 승인')+'<p>① 갑은 잔금 지급일 전까지 회사 정관에 따른 이사회의 양도 승인을 받아 그 의사록 사본을 을에게 교부한다.</p><p>② 제1항의 승인을 받지 못한 때에는 갑과 을은 이 계약을 해제할 수 있으며, 갑은 받은 금액을 이자 없이 즉시 반환한다.</p>'):'')+
+  (d.warrant?art('진술 및 보장')+'<p>갑은 이 계약 체결일과 잔금 지급일 현재 다음 사항을 진술하고 보장한다.</p><p>1. 갑은 양도 주식의 적법한 소유자이며, 양도 주식에 질권·압류·가압류 등 권리 제한이 없다.</p><p>2. 양도 주식의 주금은 전액 납입되었다.</p><p>3. 갑이 이 계약을 체결하고 이행하는 데 필요한 내부 절차와 법령상 제한이 없다.</p>':'')+
+  art('세금 및 비용')+'<p>① 양도에 따른 '+nTax+'와 증권거래세는 갑이 신고·납부한다.</p><p>② 명의개서 등 이전에 드는 비용은 을이 부담한다.</p>'+
+  art('계약의 해제')+'<p>① 갑 또는 을이 이 계약을 위반한 경우 상대방은 14일 이상의 기간을 정하여 이행을 최고하고, 그 기간 내에 이행하지 아니하면 이 계약을 해제하고 손해배상을 청구할 수 있다.</p><p>② 해제된 때에는 갑은 받은 금액을, 을은 받은 주권 또는 서류를 즉시 반환한다.</p>'+
+  (d.confid?art('비밀유지')+'<p>갑과 을은 이 계약의 내용과 이 계약 과정에서 알게 된 회사의 정보를 상대방의 동의 없이 제3자에게 공개하지 아니한다. 다만, 법령에 따라 공개하는 경우는 예외로 한다.</p>':'')+
+  art('관할 및 기타')+'<p>이 계약에 관한 분쟁은 '+esc(d.court||'갑의 주소지를 관할하는 법원')+'을 제1심 관할법원으로 한다. 이 계약에 정하지 아니한 사항은 「상법」 등 관계 법령과 일반 관례에 따른다.</p>'+
+  (d.extra?art('특약 사항')+'<p>'+esc(d.extra).replace(/\n/g,'<br>')+'</p>':'')+
+  '<p style="margin-top:8pt">이 계약을 증명하기 위하여 계약서 2통을 작성하여 갑과 을이 서명 또는 날인한 후 각 1통씩 보관한다.</p>'+
+  '<div class="sign"><p style="text-align:center;margin:10pt 0">'+kd(d.signDate)+'</p>'+
+  '<table class="party"><tr><td>(갑) 양도인</td><td>'+esc(d.sName)+' '+SG('share','s','<span class="stamp">(서명 또는 인)</span>')+'</td></tr><tr><td>'+(d.sType==='corp'?'사업자등록번호':'생년월일')+'</td><td>'+esc(d.sId)+'</td></tr><tr><td>주소</td><td>'+esc(d.sAddr)+'</td></tr><tr><td>연락처</td><td>'+esc(d.sTel)+'</td></tr></table>'+
+  '<table class="party" style="margin-top:8pt"><tr><td>(을) 양수인</td><td>'+esc(d.bName)+' '+SG('share','b','<span class="stamp">(서명 또는 인)</span>')+'</td></tr><tr><td>'+(d.bType==='corp'?'사업자등록번호':'생년월일')+'</td><td>'+esc(d.bId)+'</td></tr><tr><td>주소</td><td>'+esc(d.bAddr)+'</td></tr><tr><td>연락처</td><td>'+esc(d.bTel)+'</td></tr></table></div>';
+  return h+toolFoot(d);
+}
+
+/* ═══════ 증여계약서 (현금·부동산·부담부) ═══════
+ * 민법 제555조(서면에 의하지 않은 증여의 해제)·제561조(부담부증여 — 쌍무계약 규정 적용)
+ * 상증법 제4조의2 ①(수증자 납부)·제47조 ①②③·제53조(증여재산공제)·제53조의2(혼인·출산 1억원)·제55조 ②(과표 50만원 미만)·제56조(세율)·제68조 ①·제69조 ②(3%)
+ * 소득세법 제88조 1호·제105조 ① 3호(부담부증여 양도분), 지방세법 제7조 ⑪⑫·제20조 ①, 부동산등기 특별조치법 제3조 ① */
+const GIFT_DED={spouse:6e8,down:5e7,kin:1e7,none:0};
+function giftTaxOf(b){if(b<=1e8)return b*0.1;if(b<=5e8)return 1e7+(b-1e8)*0.2;if(b<=1e9)return 9e7+(b-5e8)*0.3;if(b<=3e9)return 2.4e8+(b-1e9)*0.4;return 1.04e9+(b-3e9)*0.5;}
+function giftCalc(d){
+  const val=+d.val||0,burden=d.kind==='burden',debt=burden?(+d.debt||0):0;
+  const net=Math.max(0,val-debt),prior=+d.prior||0,total=net+prior;
+  const basic=d.rel==='up'?(d.minor?2e7:5e7):GIFT_DED[d.rel]||0,marry=d.rel==='up'&&d.marry?1e8:0;
+  const ded=Math.min(total,basic+marry),base=Math.max(0,total-ded),low=base<500000;
+  const calc=low?0:Math.floor(giftTaxOf(base)),pTax=+d.priorTax||0,after=Math.max(0,calc-pTax),credit=Math.floor(after*0.03),pay=after-credit;
+  const due=d.giveDate?monthEndAfter(d.giveDate,3):'';
+  return {val,burden,debt,net,prior,total,basic,marry,ded,base,low,calc,pTax,after,credit,pay,due};
+}
+function giftChecks(d,c){
+  const L=[];const add=(lv,t)=>L.push({lv,t});const re=d.kind!=='cash';
+  const miss=[['gName','증여자'],['rName','수증자'],['val','증여 금액·재산가액'],['giveDate','증여일']].filter(([k])=>!d[k]).map(([,n])=>n);
+  if(re&&!d.reAddr)miss.push('부동산 소재지');
+  if(miss.length)add('err','<b>필수 기재 누락</b>: '+miss.join(', '));
+  if(c.burden){
+    if(!c.debt)add('err','부담부 증여인데 인수 채무 금액이 없습니다.');
+    else if(c.debt>=c.val)add('err','인수 채무가 재산가액 이상입니다. 증여가 아니라 양도(매매)로 보아야 합니다.');
+    if(['spouse','up','down'].includes(d.rel))add('warn','<b>채무 인수 입증</b>: 배우자·직계존비속 사이 부담부 증여는 채무가 수증자에게 인수되지 않은 것으로 추정합니다(상증법 제47조 ③). 금융기관 채무자 명의 변경, 수증자의 이자·원금 상환 기록 등 객관적 증빙을 남기십시오. 인정되지 않으면 채무액까지 증여세가 과세됩니다.');
+    if(c.debt)add('info','<b>양도소득세</b>: 인수 채무 '+fmt(c.debt)+'원에 해당하는 부분은 증여자(갑)가 양도한 것으로 봅니다(소득세법 제88조 1호). 예정신고는 양도일이 속하는 달의 말일부터 3개월 이내입니다(소득세법 제105조 ① 3호). 갑의 취득가액 중 채무 비율 부분이 필요경비입니다.');
+  }
+  if(d.minor&&!d.lrName)add('warn','수증자가 미성년자이면 법정대리인(친권자)이 계약에 함께 서명하십시오.');
+  if(d.marry&&d.rel!=='up')add('warn','혼인·출산 증여재산공제(1억원)는 직계존속에게서 받은 증여에만 적용됩니다(상증법 제53조의2).');
+  if(d.rel==='up'&&d.minor)add('info','미성년자가 직계존속에게서 받으면 증여재산공제는 2천만원입니다(상증법 제53조).');
+  if(c.val){
+    add(c.low?'info':'ok','<b>증여세(추정)</b>: 과세가액 '+fmt(c.total)+'원'+(c.burden?'(재산 '+fmt(c.val)+' − 인수 채무 '+fmt(c.debt)+')':'')+(c.prior?'(10년 합산 '+fmt(c.prior)+'원 포함)':'')+' − 증여재산공제 '+fmt(c.ded)+'원 = 과세표준 '+fmt(c.base)+'원 → 산출세액 '+fmt(c.calc)+'원'+(c.pTax?' − 기납부 '+fmt(c.pTax)+'원':'')+' − 신고세액공제 3% '+fmt(c.credit)+'원 = <b>'+fmt(c.pay)+'원</b>'+(c.low?' (과세표준 50만원 미만 — 부과하지 않음, 상증법 제55조 ②)':'')+' — 상증법 제47조·제53조·제56조·제69조 ②. 감정평가수수료·세대생략 할증·분납은 반영하지 않았습니다.');
+    if(c.due)add('warn','<b>증여세 신고 기한</b>: 증여받은 날이 속하는 달의 말일부터 3개월 — <b>'+kd(c.due)+'</b>까지(상증법 제68조 ①). 수증자가 납부합니다(제4조의2 ①).');
+  }
+  add('info','10년 이내 같은 사람(직계존속이면 그 배우자 포함)에게서 받은 증여가 1천만원 이상이면 합산합니다(상증법 제47조 ②). 이전 증여분을 ⑥에 넣으십시오.');
+  if(re){
+    add('info','<b>검인</b>: 증여계약서로 소유권이전등기를 신청하려면 부동산 소재지 시장·군수·구청장의 검인을 받아야 합니다(부동산등기 특별조치법 제3조 ①). 당사자·부동산·계약 연월일·평가액이 반드시 적혀 있어야 합니다.');
+    add('info','<b>취득세</b>: 취득일이 속하는 달의 말일부터 3개월 이내 신고·납부(지방세법 제20조 ①).'+(c.burden?' 부담부 증여의 채무액 부분은 유상취득이지만, 배우자·직계존비속 사이는 대가 지급을 증명하지 못하면 전부 증여취득으로 봅니다(지방세법 제7조 ⑪⑫).':''));
+  }else add('info','현금은 갑 명의 계좌에서 을 명의 계좌로 이체해 증여 사실과 금액을 남기십시오.');
+  add('ok','서면 증여이므로 「민법」 제555조에 따른 해제(서면에 의하지 않은 증여의 해제)는 적용되지 않습니다.');
+  if(!d.signDate)add('warn','작성일이 비어 있습니다.');
+  return L;
+}
+function renderGift(){
+  const d=S.gift,c=giftCalc(d);
+  $('giftCalc').innerHTML=c.val?('과세가액 <b>'+fmt(c.total)+'원</b> · 공제 <b>'+fmt(c.ded)+'원</b> · 과세표준 <b>'+fmt(c.base)+'원</b> · 증여세(신고 시) <b>'+fmt(c.pay)+'원</b>'+(c.due?' · 신고 기한 <b>'+c.due+'</b>':'')):'증여 금액·재산가액을 넣으면 증여세가 계산됩니다.';
+  putChecks('giftChecks',giftChecks(d,c));
+  $('sheet').innerHTML=giftHtml(d,c);
+}
+function giftHtml(d,c){
+  let n=0;const art=t=>'<h2>제'+(++n)+'조 ('+t+')</h2>';const re=d.kind!=='cash';
+  const what=re?'<table><tr><th>소재지</th><td>'+esc(d.reAddr)+'</td></tr><tr><th>종류</th><td>'+esc(d.reType)+'</td></tr><tr><th>면적</th><td>'+esc(d.reArea)+'</td></tr><tr><th>평가액</th><td>금 '+fmt(c.val)+'원</td></tr></table>':'<p>현금 금 '+fmt(c.val)+'원('+hangulMoney(c.val)+')</p>';
+  let debtNo=0;
+  let h='<h1>'+(c.burden?'부담부 증여계약서':'증여계약서')+'</h1>'+
+  '<p>증여자 <b>'+esc(d.gName||'________')+'</b>(이하 "갑"이라 한다)과 수증자 <b>'+esc(d.rName||'________')+'</b>(이하 "을"이라 한다)은 다음과 같이 증여계약을 체결한다.</p>'+
+  art('목적')+'<p>갑은 제2조의 재산을 을에게 무상으로 증여하고, 을은 '+(c.burden?'제4조의 채무를 인수하는 조건으로 ':'')+'이를 수락한다.</p>'+
+  art('증여 재산')+what+
+  art('이행')+(re?'<p>① 갑은 '+kd(d.giveDate)+'까지 증여 부동산의 소유권이전등기에 필요한 서류를 을에게 교부한다.</p><p>② 소유권이전등기에 드는 비용과 취득세는 을이 부담한다.</p><p>③ 증여 부동산은 이 계약 체결일 현재의 상태대로 인도한다.</p>':'<p>갑은 '+kd(d.giveDate)+'까지 제2조의 현금을 을 명의 계좌('+esc(d.acct||'________')+')로 이체한다.</p>');
+  if(c.burden){debtNo=n+1;h+=art('채무의 인수')+'<p>① 을은 증여 부동산과 관련된 다음 채무를 인수한다: '+esc(d.debtDesc||'________')+', 금 '+fmt(c.debt)+'원('+hangulMoney(c.debt)+').</p><p>② 을은 채권자의 동의를 받아 채무자 명의를 을로 변경하고, 인수 이후의 원리금을 자기 재산으로 상환한다.</p><p>③ 을이 제1항·제2항의 부담을 이행하지 아니하면 갑은 상당한 기간을 정하여 이행을 최고하고, 그 기간 내에 이행하지 아니하면 이 계약을 해제할 수 있다(「민법」 제561조).</p>';}
+  h+=art('조세')+'<p>① 이 증여에 따른 증여세는 을이 신고·납부한다.</p>'+(c.burden?'<p>② 제'+debtNo+'조의 인수 채무에 해당하는 부분에 대한 양도소득세는 갑이 신고·납부한다.</p>':'')+
+  art('서면에 의한 증여')+'<p>이 계약은 서면에 의한 증여로서, 갑과 을은 「민법」 제555조를 이유로 이 계약을 해제하지 아니한다.</p>'+
+  art('관할 및 기타')+'<p>이 계약에 관한 분쟁은 '+esc(d.court||'갑의 주소지를 관할하는 법원')+'을 제1심 관할법원으로 한다.</p>'+
+  (d.extra?art('특약 사항')+'<p>'+esc(d.extra).replace(/\n/g,'<br>')+'</p>':'')+
+  '<p style="margin-top:8pt">이 계약을 증명하기 위하여 계약서 2통을 작성하여 갑과 을이 서명 또는 날인한 후 각 1통씩 보관한다.</p>'+
+  '<div class="sign"><p style="text-align:center;margin:10pt 0">'+kd(d.signDate)+'</p>'+
+  '<table class="party"><tr><td>(갑) 증여자</td><td>'+esc(d.gName)+' '+SG('gift','g','<span class="stamp">(서명 또는 인)</span>')+'</td></tr><tr><td>생년월일</td><td>'+esc(d.gId)+'</td></tr><tr><td>주소</td><td>'+esc(d.gAddr)+'</td></tr><tr><td>연락처</td><td>'+esc(d.gTel)+'</td></tr></table>'+
+  '<table class="party" style="margin-top:8pt"><tr><td>(을) 수증자</td><td>'+esc(d.rName)+' '+SG('gift','r','<span class="stamp">(서명 또는 인)</span>')+'</td></tr><tr><td>생년월일</td><td>'+esc(d.rId)+'</td></tr><tr><td>주소</td><td>'+esc(d.rAddr)+'</td></tr><tr><td>연락처</td><td>'+esc(d.rTel)+'</td></tr>'+
+  (d.minor?'<tr><td>법정대리인</td><td>'+esc(d.lrName)+' '+SG('gift','lr','<span class="stamp">(서명 또는 인)</span>')+'</td></tr>':'')+'</table></div>';
+  return h+toolFoot(d);
+}
+
+/* ═══════ 비밀유지계약서(NDA) ═══════
+ * 부정경쟁방지 및 영업비밀보호에 관한 법률 제2조 2호(영업비밀 — 비공지성·경제적 가치·비밀관리성)·3호 라목(계약상 비밀유지의무 위반 사용·공개)
+ * 민법 제398조 ②(과다한 예정액 감액)·④(위약금은 손해배상액의 예정으로 추정) */
+function ndaChecks(d){
+  const L=[];const add=(lv,t)=>L.push({lv,t});
+  const miss=[['aName','갑'],['bName','을'],['purpose','비밀 제공 목적']].filter(([k])=>!d[k]).map(([,n])=>n);
+  if(miss.length)add('err','<b>필수 기재 누락</b>: '+miss.join(', '));
+  ['aBiz','bBiz'].forEach((k,i)=>{if(d[k]&&!bizOk(d[k]))add('warn',(i?'을':'갑')+' 사업자등록번호 형식이 맞지 않습니다: '+esc(d[k]));});
+  add(d.markReq?'ok':'warn','영업비밀로 보호받으려면 비밀로 관리되어야 합니다(부정경쟁방지법 제2조 2호). '+(d.markReq?'“대외비” 표시·서면 확인 조항이 들어갑니다. 실제로 표시하고 열람자를 제한하십시오.':'표시 요건이 없으면 무엇이 비밀인지 다툼이 생깁니다. 비밀 표시 조항을 권합니다.'));
+  add('info','계약상 비밀유지의무를 진 자가 부정한 이익을 얻거나 손해를 입힐 목적으로 영업비밀을 사용·공개하면 영업비밀 침해행위입니다(부정경쟁방지법 제2조 3호 라목).');
+  if(+d.pen)add('info','위약금 '+fmt(d.pen)+'원은 손해배상액의 예정으로 추정되며(민법 제398조 ④), 부당히 과다하면 법원이 감액할 수 있습니다(같은 조 ②). 계약서에는 초과 손해 청구 조항을 함께 넣습니다.');
+  else add('info','위약금이 없으면 손해액을 입증해야 배상받습니다. 입증이 어려운 거래라면 위약금을 정하십시오.');
+  if(d.noPoach)add('warn','인력 유인 금지 조항은 기간·대상이 지나치게 넓으면 효력이 다투어질 수 있습니다. 기간 1년·직접 접촉 인력으로 한정했습니다.');
+  add('info','개인정보가 오가는 경우에는 이 계약과 별도로 「개인정보 보호법」에 따른 제공·처리위탁 근거와 절차를 갖추십시오.');
+  if(!d.signDate)add('warn','작성일이 비어 있습니다.');
+  return L;
+}
+function renderNda(){
+  const d=S.nda;
+  $('ndaCalc').innerHTML=(d.mutual==='mutual'?'쌍방':'일방(갑 → 을)')+' 비밀유지 · 계약기간 <b>'+d.term+'년</b> · 종료 후 <b>'+(d.survive==='pub'?'공지될 때까지':d.survive+'년')+'</b> 존속'+(+d.pen?' · 위약금 <b>'+fmt(d.pen)+'원</b>':'');
+  putChecks('ndaChecks',ndaChecks(d));
+  $('sheet').innerHTML=ndaHtml(d);
+}
+function ndaHtml(d){
+  let n=0;const art=t=>'<h2>제'+(++n)+'조 ('+t+')</h2>';const mu=d.mutual==='mutual';
+  const P=mu?'정보를 제공하는 당사자(이하 "제공자"라 한다)':'갑(이하 "제공자"라 한다)',R=mu?'정보를 받는 당사자(이하 "수령자"라 한다)':'을(이하 "수령자"라 한다)';
+  const surv=d.survive==='pub'?'해당 정보가 제2조 제2항 각 호에 해당하게 될 때까지':d.survive+'년간';
+  return '<h1>비밀유지계약서</h1>'+
+  '<p><b>'+esc(d.aName||'________')+'</b>(이하 "갑"이라 한다)과 <b>'+esc(d.bName||'________')+'</b>(이하 "을"이라 한다)은 '+(mu?'상호 간에':'갑이 을에게')+' 제공하는 비밀정보의 보호에 관하여 다음과 같이 계약을 체결한다.</p>'+
+  art('목적')+'<p>이 계약은 '+esc(d.purpose||'________')+'(이하 "본 목적"이라 한다)을 위하여 '+P+'가 '+R+'에게 제공하는 비밀정보를 보호하는 데 필요한 사항을 정함을 목적으로 한다.</p>'+
+  art('비밀정보')+'<p>① "비밀정보"란 제공자가 본 목적과 관련하여 서면·전자적 방법·구두 등으로 수령자에게 공개한 기술상·경영상 정보('+esc(d.scope||'')+' 등)로서'+(d.markReq?', 서면 또는 전자 자료에는 “대외비” 등 비밀임을 표시하고 구두로 공개한 정보는 공개 후 15일 이내에 서면으로 비밀임을 확인한 것':' 제공자가 비밀로 관리하는 것')+'을 말한다.</p><p>② 다음 각 호의 정보는 비밀정보로 보지 아니한다.</p><p>1. 공개 당시 이미 공지되었거나 수령자의 잘못 없이 공지된 정보</p><p>2. 공개 전부터 수령자가 적법하게 보유하고 있던 정보</p><p>3. 비밀유지의무가 없는 제3자로부터 적법하게 취득한 정보</p><p>4. 비밀정보를 이용하지 아니하고 수령자가 독자적으로 개발한 정보</p><p>③ 수령자가 법령 또는 법원·행정기관의 명령에 따라 비밀정보를 공개하여야 하는 때에는 지체 없이 제공자에게 알리고 필요한 최소 범위에서만 공개한다.</p>'+
+  art('비밀유지 의무')+'<p>① 수령자는 비밀정보를 본 목적 외에 사용하지 아니하며, 제공자의 사전 서면 동의 없이 제3자에게 공개·누설하지 아니한다.</p><p>② 수령자는 본 목적 수행에 필요한 임직원·자문인에게만 비밀정보를 공개할 수 있으며, 그들에게 이 계약과 같은 의무를 부담하게 하고 그 위반에 대하여 책임을 진다.</p><p>③ 수령자는 자기의 비밀정보와 같은 정도 이상의 주의로 비밀정보를 관리한다.</p>'+
+  (d.noReverse?art('분석 금지')+'<p>수령자는 제공받은 시료·소프트웨어·자료를 역설계·분해·분석하거나 복제하여서는 아니 된다. 다만, 본 목적에 필요한 범위에서 제공자가 서면으로 허락한 경우는 예외로 한다.</p>':'')+
+  art('권리의 유보')+'<p>① 비밀정보에 관한 소유권과 지식재산권은 제공자에게 있으며, 이 계약은 수령자에게 어떠한 권리나 실시권을 부여하지 아니한다.</p><p>② 제공자는 비밀정보의 정확성·완전성을 보증하지 아니하며, 이 계약은 당사자에게 거래 체결 의무를 지우지 아니한다.</p>'+
+  art('자료의 반환')+'<p>수령자는 이 계약이 종료되거나 제공자가 요청한 때에는 '+d.retDays+'일 이내에 비밀정보가 담긴 자료와 사본을 반환하거나 폐기하고, 그 사실을 서면으로 확인하여 준다.</p>'+
+  (d.noPoach?art('인력 유인 금지')+'<p>갑과 을은 이 계약기간과 종료 후 1년간 본 목적 수행 과정에서 접촉한 상대방 임직원을 상대방의 서면 동의 없이 채용하거나 퇴직을 권유하지 아니한다.</p>':'')+
+  art('계약기간')+'<p>① 이 계약의 기간은 계약 체결일부터 '+d.term+'년으로 한다.</p><p>② 제3조'+(d.noReverse?'·제4조':'')+'의 의무는 이 계약이 종료된 후에도 '+surv+' 존속한다.</p>'+
+  art('손해배상')+'<p>'+(+d.pen?'① ':'')+'이 계약을 위반한 당사자는 상대방이 입은 손해를 배상한다.</p>'+(+d.pen?'<p>② 수령자가 제3조를 위반한 때에는 위약금으로 금 '+fmt(d.pen)+'원('+hangulMoney(+d.pen)+')을 지급한다. 상대방은 실제 손해가 위약금을 초과하는 것을 증명하여 그 초과액의 배상을 청구할 수 있다.</p>':'')+
+  (d.injunct?art('금지청구')+'<p>비밀정보가 누설되거나 누설될 우려가 있는 때에는 제공자는 손해배상과 별도로 법원에 누설·사용의 금지 또는 예방을 청구(가처분 포함)할 수 있다.</p>':'')+
+  art('관할 및 기타')+'<p>이 계약에 관한 분쟁은 '+esc(d.court||'갑의 주소지를 관할하는 법원')+'을 제1심 관할법원으로 한다. 이 계약의 변경은 서면 합의로 한다.</p>'+
+  (d.extra?art('특약 사항')+'<p>'+esc(d.extra).replace(/\n/g,'<br>')+'</p>':'')+
+  '<p style="margin-top:8pt">이 계약을 증명하기 위하여 계약서 2통을 작성하여 갑과 을이 서명 또는 날인한 후 각 1통씩 보관한다.</p>'+
+  '<div class="sign"><p style="text-align:center;margin:10pt 0">'+kd(d.signDate)+'</p>'+
+  '<table class="party"><tr><td>(갑) 상호</td><td>'+esc(d.aName)+'</td></tr><tr><td>사업자등록번호</td><td>'+esc(d.aBiz)+'</td></tr><tr><td>주소</td><td>'+esc(d.aAddr)+'</td></tr><tr><td>대표자</td><td>'+esc(d.aRep)+' '+SG('nda','a','<span class="stamp">(서명 또는 인)</span>')+'</td></tr></table>'+
+  '<table class="party" style="margin-top:8pt"><tr><td>(을) 상호</td><td>'+esc(d.bName)+'</td></tr><tr><td>사업자등록번호</td><td>'+esc(d.bBiz)+'</td></tr><tr><td>주소</td><td>'+esc(d.bAddr)+'</td></tr><tr><td>대표자</td><td>'+esc(d.bRep)+' '+SG('nda','b','<span class="stamp">(서명 또는 인)</span>')+'</td></tr></table></div>'+toolFoot(d);
+}
+
+function render(){$('sheet').classList.toggle('multi',doc==='audit');if(doc==='labor')renderLabor();else if(doc==='loan')renderLoan();else if(doc==='tax')renderTax();else if(doc==='exec')renderExec();else if(doc==='resign')renderResign();else if(doc==='audit')renderAudit();else if(doc==='pay')renderPay();else if(doc==='share')renderShare();else if(doc==='gift')renderGift();else if(doc==='nda')renderNda();else renderFree();refreshSigs();}
 try{const q=new URLSearchParams(location.search),qd=q.get('doc'),qk=q.get('kind');if(qd&&DEF[qd])doc=qd;if(doc==='loan'&&LOAN_KINDS[qk])applyLoanKind(qk);if(q.get('noint')==='1'){doc='loan';applyNoint(q.get('rel'));}}catch(e){}   /* 바로가기 주소 ?doc=loan&kind=…&noint=1 */
 bind();
 $('loanKind').addEventListener('change',()=>{applyLoanKind(S.loan.kind);persist();refill();render();});renderDays();renderAllow();renderExecRows();renderAuditMembers();
