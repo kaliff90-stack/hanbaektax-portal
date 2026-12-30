@@ -1,0 +1,486 @@
+{
+ "date": "2026-12-30",
+ "source": "한국수출입은행 환율 API (AP01) · 매매기준율은 서울외국환중개(KFTC_DEAL_BAS_R) 값",
+ "fetched_at": "2026-12-30T09:06:32.594Z",
+ "rates": [
+  {
+   "unit": "AED",
+   "name": "아랍에미리트 디르함",
+   "base": 362.89,
+   "exim_base": 362.89,
+   "kftc_base": 362.89,
+   "ttb": 359.26,
+   "tts": 366.51
+  },
+  {
+   "unit": "ARS",
+   "name": "아르헨티나 페소",
+   "base": 0.82,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "AUD",
+   "name": "호주 달러",
+   "base": 865.79,
+   "exim_base": 865.79,
+   "kftc_base": 865.79,
+   "ttb": 857.13,
+   "tts": 874.44
+  },
+  {
+   "unit": "BDT",
+   "name": "방글라데시 타카",
+   "base": 10.65,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "BHD",
+   "name": "바레인 디나르",
+   "base": 3534.81,
+   "exim_base": 3534.81,
+   "kftc_base": 3534.81,
+   "ttb": 3499.46,
+   "tts": 3570.15
+  },
+  {
+   "unit": "BND",
+   "name": "브루나이 달러",
+   "base": 1024.72,
+   "exim_base": 1024.72,
+   "kftc_base": 1024.72,
+   "ttb": 1014.47,
+   "tts": 1034.96
+  },
+  {
+   "unit": "BRL",
+   "name": "브라질 헤알",
+   "base": 234.89,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "CAD",
+   "name": "캐나다 달러",
+   "base": 924.91,
+   "exim_base": 924.91,
+   "kftc_base": 924.91,
+   "ttb": 915.66,
+   "tts": 934.15
+  },
+  {
+   "unit": "CHF",
+   "name": "스위스 프랑",
+   "base": 1535.22,
+   "exim_base": 1535.22,
+   "kftc_base": 1535.22,
+   "ttb": 1519.86,
+   "tts": 1550.57
+  },
+  {
+   "unit": "CLP",
+   "name": "칠레 페소",
+   "base": 1.3,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "CNH",
+   "name": "위안화",
+   "base": 199.87,
+   "exim_base": 199.87,
+   "kftc_base": 199.87,
+   "ttb": 197.87,
+   "tts": 201.86
+  },
+  {
+   "unit": "COP",
+   "name": "콜롬비아 페소",
+   "base": 0.39,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "CZK",
+   "name": "체코 코루나",
+   "base": 57.79,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "DKK",
+   "name": "덴마아크 크로네",
+   "base": 189.49,
+   "exim_base": 189.49,
+   "kftc_base": 189.49,
+   "ttb": 187.59,
+   "tts": 191.38
+  },
+  {
+   "unit": "EGP",
+   "name": "이집트 파운드",
+   "base": 24.78,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "ETB",
+   "name": "에티오피아 비르",
+   "base": 8.23,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "EUR",
+   "name": "유로",
+   "base": 1416.43,
+   "exim_base": 1416.43,
+   "kftc_base": 1416.43,
+   "ttb": 1402.26,
+   "tts": 1430.59
+  },
+  {
+   "unit": "FJD",
+   "name": "피지 달러",
+   "base": 573.44,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "GBP",
+   "name": "영국 파운드",
+   "base": 1696.72,
+   "exim_base": 1696.72,
+   "kftc_base": 1696.72,
+   "ttb": 1679.75,
+   "tts": 1713.68
+  },
+  {
+   "unit": "HKD",
+   "name": "홍콩 달러",
+   "base": 170.03,
+   "exim_base": 170.03,
+   "kftc_base": 170.03,
+   "ttb": 168.32,
+   "tts": 171.73
+  },
+  {
+   "unit": "HUF",
+   "name": "헝가리 포린트",
+   "base": 3.88,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "IDR(100)",
+   "name": "인도네시아 루피아",
+   "base": 7.22,
+   "exim_base": 7.22,
+   "kftc_base": 7.22,
+   "ttb": 7.14,
+   "tts": 7.29
+  },
+  {
+   "unit": "ILS",
+   "name": "이스라엘 세켈",
+   "base": 401.75,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "INR",
+   "name": "인도 루피",
+   "base": 14.24,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "JOD",
+   "name": "요르단 디나르",
+   "base": 1879.83,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "JPY(100)",
+   "name": "일본 옌",
+   "base": 819.08,
+   "exim_base": 819.08,
+   "kftc_base": 819.08,
+   "ttb": 810.88,
+   "tts": 827.27
+  },
+  {
+   "unit": "KES",
+   "name": "케냐 실링",
+   "base": 10.25,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "KHR",
+   "name": "캄보디아 리엘",
+   "base": 0.33,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "KWD",
+   "name": "쿠웨이트 디나르",
+   "base": 4296.58,
+   "exim_base": 4296.58,
+   "kftc_base": 4296.58,
+   "ttb": 4253.61,
+   "tts": 4339.54
+  },
+  {
+   "unit": "KZT",
+   "name": "카자흐스탄 텡게",
+   "base": 2.94,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "LKR",
+   "name": "스리랑카 루피",
+   "base": 3.99,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "LYD",
+   "name": "리비아 디나르",
+   "base": 203.54,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "MMK",
+   "name": "미얀마 짯",
+   "base": 0.63,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "MNT",
+   "name": "몽골 투그릭",
+   "base": 0.37,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "MOP",
+   "name": "마카오 파타카",
+   "base": 165.04,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "MXN",
+   "name": "멕시코 페소",
+   "base": 66.95,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "MYR",
+   "name": "말레이지아 링기트",
+   "base": 320.42,
+   "exim_base": 320.42,
+   "kftc_base": 320.42,
+   "ttb": 317.21,
+   "tts": 323.62
+  },
+  {
+   "unit": "NOK",
+   "name": "노르웨이 크로네",
+   "base": 133.25,
+   "exim_base": 133.25,
+   "kftc_base": 133.25,
+   "ttb": 131.91,
+   "tts": 134.58
+  },
+  {
+   "unit": "NPR",
+   "name": "네팔 루피",
+   "base": 8.9,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "NZD",
+   "name": "뉴질랜드 달러",
+   "base": 714.65,
+   "exim_base": 714.65,
+   "kftc_base": 714.65,
+   "ttb": 707.5,
+   "tts": 721.79
+  },
+  {
+   "unit": "OMR",
+   "name": "오만 리알",
+   "base": 3461.82,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "PHP",
+   "name": "필리핀 페소",
+   "base": 20.77,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "PKR",
+   "name": "파키스탄 루피",
+   "base": 4.83,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "PLN",
+   "name": "폴란드 주오티",
+   "base": 319.6,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "QAR",
+   "name": "카타르 리알",
+   "base": 365.49,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "RON",
+   "name": "루마니아 레우",
+   "base": 264.78,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "RUB",
+   "name": "러시아 루블",
+   "base": 16.25,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "SAR",
+   "name": "사우디 리얄",
+   "base": 355.2,
+   "exim_base": 355.2,
+   "kftc_base": 355.2,
+   "ttb": 351.64,
+   "tts": 358.75
+  },
+  {
+   "unit": "SEK",
+   "name": "스웨덴 크로나",
+   "base": 126.15,
+   "exim_base": 126.15,
+   "kftc_base": 126.15,
+   "ttb": 124.88,
+   "tts": 127.41
+  },
+  {
+   "unit": "SGD",
+   "name": "싱가포르 달러",
+   "base": 1024.72,
+   "exim_base": 1024.72,
+   "kftc_base": 1024.72,
+   "ttb": 1014.47,
+   "tts": 1034.96
+  },
+  {
+   "unit": "THB",
+   "name": "태국 바트",
+   "base": 39.19,
+   "exim_base": 39.19,
+   "kftc_base": 39.19,
+   "ttb": 38.79,
+   "tts": 39.58
+  },
+  {
+   "unit": "TRY",
+   "name": "터키 리라",
+   "base": 25.78,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "TWD",
+   "name": "대만 달러",
+   "base": 40.37,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "USD",
+   "name": "미국 달러",
+   "base": 1332.8,
+   "exim_base": 1332.8,
+   "kftc_base": 1332.8,
+   "ttb": 1319.47,
+   "tts": 1346.12
+  },
+  {
+   "unit": "UZS",
+   "name": "우즈베키스탄 숨",
+   "base": 0.11,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "VND(100)",
+   "name": "베트남 동",
+   "base": 5.13,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  },
+  {
+   "unit": "ZAR",
+   "name": "남아공 랜드",
+   "base": 74.48,
+   "ttb": null,
+   "tts": null,
+   "src": "kmb"
+  }
+ ],
+ "source_extra": "한국자금중개 재정환율 조회 (외국환중개회사 고시)"
+}
