@@ -1,16 +1,16 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "source": "한국수출입은행 환율 API (AP01) · 매매기준율은 서울외국환중개(KFTC_DEAL_BAS_R) 값",
- "fetched_at": "2026-12-30T09:06:32.594Z",
+ "fetched_at": "2026-12-31T09:04:32.010Z",
  "rates": [
   {
    "unit": "AED",
    "name": "아랍에미리트 디르함",
-   "base": 362.89,
-   "exim_base": 362.89,
-   "kftc_base": 362.89,
-   "ttb": 359.26,
-   "tts": 366.51
+   "base": 363.45,
+   "exim_base": 363.45,
+   "kftc_base": 363.45,
+   "ttb": 359.81,
+   "tts": 367.08
   },
   {
    "unit": "ARS",
@@ -23,16 +23,16 @@
   {
    "unit": "AUD",
    "name": "호주 달러",
-   "base": 865.79,
-   "exim_base": 865.79,
-   "kftc_base": 865.79,
-   "ttb": 857.13,
-   "tts": 874.44
+   "base": 863.68,
+   "exim_base": 863.68,
+   "kftc_base": 863.68,
+   "ttb": 855.04,
+   "tts": 872.31
   },
   {
    "unit": "BDT",
    "name": "방글라데시 타카",
-   "base": 10.65,
+   "base": 10.66,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -40,25 +40,25 @@
   {
    "unit": "BHD",
    "name": "바레인 디나르",
-   "base": 3534.81,
-   "exim_base": 3534.81,
-   "kftc_base": 3534.81,
-   "ttb": 3499.46,
-   "tts": 3570.15
+   "base": 3539.64,
+   "exim_base": 3539.64,
+   "kftc_base": 3539.64,
+   "ttb": 3504.24,
+   "tts": 3575.03
   },
   {
    "unit": "BND",
    "name": "브루나이 달러",
-   "base": 1024.72,
-   "exim_base": 1024.72,
-   "kftc_base": 1024.72,
-   "ttb": 1014.47,
-   "tts": 1034.96
+   "base": 1024.52,
+   "exim_base": 1024.52,
+   "kftc_base": 1024.52,
+   "ttb": 1014.27,
+   "tts": 1034.76
   },
   {
    "unit": "BRL",
    "name": "브라질 헤알",
-   "base": 234.89,
+   "base": 233.45,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -66,20 +66,20 @@
   {
    "unit": "CAD",
    "name": "캐나다 달러",
-   "base": 924.91,
-   "exim_base": 924.91,
-   "kftc_base": 924.91,
-   "ttb": 915.66,
-   "tts": 934.15
+   "base": 925.37,
+   "exim_base": 925.37,
+   "kftc_base": 925.37,
+   "ttb": 916.11,
+   "tts": 934.62
   },
   {
    "unit": "CHF",
    "name": "스위스 프랑",
-   "base": 1535.22,
-   "exim_base": 1535.22,
-   "kftc_base": 1535.22,
-   "ttb": 1519.86,
-   "tts": 1550.57
+   "base": 1536.2,
+   "exim_base": 1536.2,
+   "kftc_base": 1536.2,
+   "ttb": 1520.83,
+   "tts": 1551.56
   },
   {
    "unit": "CLP",
@@ -92,16 +92,16 @@
   {
    "unit": "CNH",
    "name": "위안화",
-   "base": 199.87,
-   "exim_base": 199.87,
-   "kftc_base": 199.87,
-   "ttb": 197.87,
-   "tts": 201.86
+   "base": 200.51,
+   "exim_base": 200.51,
+   "kftc_base": 200.51,
+   "ttb": 198.5,
+   "tts": 202.51
   },
   {
    "unit": "COP",
    "name": "콜롬비아 페소",
-   "base": 0.39,
+   "base": 0.38,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -117,16 +117,16 @@
   {
    "unit": "DKK",
    "name": "덴마아크 크로네",
-   "base": 189.49,
-   "exim_base": 189.49,
-   "kftc_base": 189.49,
-   "ttb": 187.59,
-   "tts": 191.38
+   "base": 189.23,
+   "exim_base": 189.23,
+   "kftc_base": 189.23,
+   "ttb": 187.33,
+   "tts": 191.12
   },
   {
    "unit": "EGP",
    "name": "이집트 파운드",
-   "base": 24.78,
+   "base": 25.01,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -134,7 +134,7 @@
   {
    "unit": "ETB",
    "name": "에티오피아 비르",
-   "base": 8.23,
+   "base": 8.24,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -142,16 +142,16 @@
   {
    "unit": "EUR",
    "name": "유로",
-   "base": 1416.43,
-   "exim_base": 1416.43,
-   "kftc_base": 1416.43,
-   "ttb": 1402.26,
-   "tts": 1430.59
+   "base": 1414.55,
+   "exim_base": 1414.55,
+   "kftc_base": 1414.55,
+   "ttb": 1400.4,
+   "tts": 1428.69
   },
   {
    "unit": "FJD",
    "name": "피지 달러",
-   "base": 573.44,
+   "base": 573.9,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -159,25 +159,25 @@
   {
    "unit": "GBP",
    "name": "영국 파운드",
-   "base": 1696.72,
-   "exim_base": 1696.72,
-   "kftc_base": 1696.72,
-   "ttb": 1679.75,
-   "tts": 1713.68
+   "base": 1695.33,
+   "exim_base": 1695.33,
+   "kftc_base": 1695.33,
+   "ttb": 1678.37,
+   "tts": 1712.28
   },
   {
    "unit": "HKD",
    "name": "홍콩 달러",
-   "base": 170.03,
-   "exim_base": 170.03,
-   "kftc_base": 170.03,
-   "ttb": 168.32,
-   "tts": 171.73
+   "base": 170.22,
+   "exim_base": 170.22,
+   "kftc_base": 170.22,
+   "ttb": 168.51,
+   "tts": 171.92
   },
   {
    "unit": "HUF",
    "name": "헝가리 포린트",
-   "base": 3.88,
+   "base": 3.89,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -194,7 +194,7 @@
   {
    "unit": "ILS",
    "name": "이스라엘 세켈",
-   "base": 401.75,
+   "base": 400.48,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -202,7 +202,7 @@
   {
    "unit": "INR",
    "name": "인도 루피",
-   "base": 14.24,
+   "base": 14.25,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -210,7 +210,7 @@
   {
    "unit": "JOD",
    "name": "요르단 디나르",
-   "base": 1879.83,
+   "base": 1882.65,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -218,16 +218,16 @@
   {
    "unit": "JPY(100)",
    "name": "일본 옌",
-   "base": 819.08,
-   "exim_base": 819.08,
-   "kftc_base": 819.08,
-   "ttb": 810.88,
-   "tts": 827.27
+   "base": 821.87,
+   "exim_base": 821.87,
+   "kftc_base": 821.87,
+   "ttb": 813.65,
+   "tts": 830.08
   },
   {
    "unit": "KES",
    "name": "케냐 실링",
-   "base": 10.25,
+   "base": 10.27,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -243,16 +243,16 @@
   {
    "unit": "KWD",
    "name": "쿠웨이트 디나르",
-   "base": 4296.58,
-   "exim_base": 4296.58,
-   "kftc_base": 4296.58,
-   "ttb": 4253.61,
-   "tts": 4339.54
+   "base": 4300.95,
+   "exim_base": 4300.95,
+   "kftc_base": 4300.95,
+   "ttb": 4257.94,
+   "tts": 4343.95
   },
   {
    "unit": "KZT",
    "name": "카자흐스탄 텡게",
-   "base": 2.94,
+   "base": 2.95,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -268,7 +268,7 @@
   {
    "unit": "LYD",
    "name": "리비아 디나르",
-   "base": 203.54,
+   "base": 203.64,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -276,7 +276,7 @@
   {
    "unit": "MMK",
    "name": "미얀마 짯",
-   "base": 0.63,
+   "base": 0.64,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -292,7 +292,7 @@
   {
    "unit": "MOP",
    "name": "마카오 파타카",
-   "base": 165.04,
+   "base": 165.16,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -300,7 +300,7 @@
   {
    "unit": "MXN",
    "name": "멕시코 페소",
-   "base": 66.95,
+   "base": 66.68,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -308,25 +308,25 @@
   {
    "unit": "MYR",
    "name": "말레이지아 링기트",
-   "base": 320.42,
-   "exim_base": 320.42,
-   "kftc_base": 320.42,
-   "ttb": 317.21,
-   "tts": 323.62
+   "base": 320.29,
+   "exim_base": 320.29,
+   "kftc_base": 320.29,
+   "ttb": 317.08,
+   "tts": 323.49
   },
   {
    "unit": "NOK",
    "name": "노르웨이 크로네",
-   "base": 133.25,
-   "exim_base": 133.25,
-   "kftc_base": 133.25,
-   "ttb": 131.91,
-   "tts": 134.58
+   "base": 133.41,
+   "exim_base": 133.41,
+   "kftc_base": 133.41,
+   "ttb": 132.07,
+   "tts": 134.74
   },
   {
    "unit": "NPR",
    "name": "네팔 루피",
-   "base": 8.9,
+   "base": 8.91,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -334,16 +334,16 @@
   {
    "unit": "NZD",
    "name": "뉴질랜드 달러",
-   "base": 714.65,
-   "exim_base": 714.65,
-   "kftc_base": 714.65,
-   "ttb": 707.5,
-   "tts": 721.79
+   "base": 713.65,
+   "exim_base": 713.65,
+   "kftc_base": 713.65,
+   "ttb": 706.51,
+   "tts": 720.78
   },
   {
    "unit": "OMR",
    "name": "오만 리알",
-   "base": 3461.82,
+   "base": 3467.01,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -351,7 +351,7 @@
   {
    "unit": "PHP",
    "name": "필리핀 페소",
-   "base": 20.77,
+   "base": 20.81,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -367,7 +367,7 @@
   {
    "unit": "PLN",
    "name": "폴란드 주오티",
-   "base": 319.6,
+   "base": 318.35,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -375,7 +375,7 @@
   {
    "unit": "QAR",
    "name": "카타르 리알",
-   "base": 365.49,
+   "base": 366.04,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -383,7 +383,7 @@
   {
    "unit": "RON",
    "name": "루마니아 레우",
-   "base": 264.78,
+   "base": 264.41,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -391,7 +391,7 @@
   {
    "unit": "RUB",
    "name": "러시아 루블",
-   "base": 16.25,
+   "base": 16.01,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -399,43 +399,43 @@
   {
    "unit": "SAR",
    "name": "사우디 리얄",
-   "base": 355.2,
-   "exim_base": 355.2,
-   "kftc_base": 355.2,
-   "ttb": 351.64,
-   "tts": 358.75
+   "base": 355.57,
+   "exim_base": 355.57,
+   "kftc_base": 355.57,
+   "ttb": 352.01,
+   "tts": 359.12
   },
   {
    "unit": "SEK",
    "name": "스웨덴 크로나",
-   "base": 126.15,
-   "exim_base": 126.15,
-   "kftc_base": 126.15,
-   "ttb": 124.88,
-   "tts": 127.41
+   "base": 125.97,
+   "exim_base": 125.97,
+   "kftc_base": 125.97,
+   "ttb": 124.71,
+   "tts": 127.22
   },
   {
    "unit": "SGD",
    "name": "싱가포르 달러",
-   "base": 1024.72,
-   "exim_base": 1024.72,
-   "kftc_base": 1024.72,
-   "ttb": 1014.47,
-   "tts": 1034.96
+   "base": 1024.52,
+   "exim_base": 1024.52,
+   "kftc_base": 1024.52,
+   "ttb": 1014.27,
+   "tts": 1034.76
   },
   {
    "unit": "THB",
    "name": "태국 바트",
-   "base": 39.19,
-   "exim_base": 39.19,
-   "kftc_base": 39.19,
-   "ttb": 38.79,
-   "tts": 39.58
+   "base": 39.25,
+   "exim_base": 39.25,
+   "kftc_base": 39.25,
+   "ttb": 38.85,
+   "tts": 39.64
   },
   {
    "unit": "TRY",
    "name": "터키 리라",
-   "base": 25.78,
+   "base": 25.77,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -443,7 +443,7 @@
   {
    "unit": "TWD",
    "name": "대만 달러",
-   "base": 40.37,
+   "base": 40.36,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -451,11 +451,11 @@
   {
    "unit": "USD",
    "name": "미국 달러",
-   "base": 1332.8,
-   "exim_base": 1332.8,
-   "kftc_base": 1332.8,
-   "ttb": 1319.47,
-   "tts": 1346.12
+   "base": 1334.8,
+   "exim_base": 1334.8,
+   "kftc_base": 1334.8,
+   "ttb": 1321.45,
+   "tts": 1348.14
   },
   {
    "unit": "UZS",
@@ -468,7 +468,7 @@
   {
    "unit": "VND(100)",
    "name": "베트남 동",
-   "base": 5.13,
+   "base": 5.14,
    "ttb": null,
    "tts": null,
    "src": "kmb"
@@ -476,7 +476,7 @@
   {
    "unit": "ZAR",
    "name": "남아공 랜드",
-   "base": 74.48,
+   "base": 74.22,
    "ttb": null,
    "tts": null,
    "src": "kmb"
